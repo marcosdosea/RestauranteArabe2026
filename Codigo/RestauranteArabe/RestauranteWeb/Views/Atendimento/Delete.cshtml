@@ -1,0 +1,19 @@
+@model RestauranteWeb.Models.AtendimentoViewModel
+
+@{
+    ViewData["Title"] = "Excluir atendimento";
+}
+
+<section>
+    <h1>Excluir atendimento</h1>
+</section>
+
+<p>Deseja excluir o atendimento <strong>#@Model.Id</strong> da mesa <strong>@Model.IdentificacaoMesa</strong>?</p>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <nav>
+        <button type="submit" class="btn btn-danger">Excluir</button>
+        <a asp-action="Index" class="btn btn-outline">Cancelar</a>
+    </nav>
+</form>

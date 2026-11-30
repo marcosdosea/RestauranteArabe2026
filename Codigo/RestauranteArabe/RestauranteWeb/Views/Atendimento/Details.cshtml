@@ -1,0 +1,75 @@
+@model RestauranteWeb.Models.AtendimentoViewModel
+
+@{
+    ViewData["Title"] = "Detalhes do atendimento";
+}
+
+<section>
+    <h1>Detalhes do atendimento</h1>
+</section>
+
+<dl>
+    <dt>ID</dt>
+    <dd>@Html.DisplayFor(model => model.Id)</dd>
+    <dt>@Html.DisplayNameFor(model => model.IdentificacaoMesa)</dt>
+    <dd>@Html.DisplayFor(model => model.IdentificacaoMesa)</dd>
+    <dt>@Html.DisplayNameFor(model => model.NomeRestaurante)</dt>
+    <dd>@Html.DisplayFor(model => model.NomeRestaurante)</dd>
+    <dt>@Html.DisplayNameFor(model => model.DescricaoStatus)</dt>
+    <dd>@Html.DisplayFor(model => model.DescricaoStatus)</dd>
+    <dt>@Html.DisplayNameFor(model => model.DataHoraInicio)</dt>
+    <dd>@Model.DataHoraInicio.ToString("dd/MM/yyyy HH:mm")</dd>
+    <dt>@Html.DisplayNameFor(model => model.DataHoraFim)</dt>
+    <dd>@(Model.DataHoraFim?.ToString("dd/MM/yyyy HH:mm") ?? "—")</dd>
+    <dt>@Html.DisplayNameFor(model => model.TotalConta)</dt>
+    <dd>@Model.TotalConta.ToString("C2")</dd>
+    <dt>@Html.DisplayNameFor(model => model.TotalServico)</dt>
+    <dd>@Model.TotalServico.ToString("C2")</dd>
+    <dt>@Html.DisplayNameFor(model => model.TotalDesconto)</dt>
+    <dd>@Model.TotalDesconto.ToString("C2")</dd>
+    <dt>@Html.DisplayNameFor(model => model.Total)</dt>
+    <dd>@Model.Total.ToString("C2")</dd>
+</dl>
+
+<section>
+    <div>
+        <h2>Pedidos</h2>
+        <p>Pedidos registrados neste atendimento.</p>
+    </div>
+</section>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Solicitado em</th>
+            <th>Garçom</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Pedidos.Any())
+        {
+            <tr>
+                <td colspan="4">Nenhum pedido registrado.</td>
+            </tr>
+        }
+        else
+        {
+            @foreach (var pedido in Model.Pedidos)
+            {
+                <tr>
+                    <td>@pedido.Id</td>
+                    <td>@pedido.DataHoraSolicitacao.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@pedido.NomeGarcom</td>
+                    <td>@pedido.DescricaoStatus</td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+<nav>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Editar</a>
+    <a asp-action="Index" class="btn btn-outline">Voltar</a>
+</nav>

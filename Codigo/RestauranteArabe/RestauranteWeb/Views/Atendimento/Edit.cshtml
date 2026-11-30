@@ -1,0 +1,27 @@
+@model RestauranteWeb.Models.AtendimentoViewModel
+
+@{
+    ViewData["Title"] = "Editar atendimento";
+}
+
+<section>
+    <h1>Editar atendimento</h1>
+</section>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+    <partial name="_Campos" model="Model" />
+    <p>
+        <label asp-for="Status"></label>
+        <select asp-for="Status" asp-items="ViewBag.Status"></select>
+        <span asp-validation-for="Status"></span>
+    </p>
+    <nav>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a asp-action="Index" class="btn btn-outline">Voltar</a>
+    </nav>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

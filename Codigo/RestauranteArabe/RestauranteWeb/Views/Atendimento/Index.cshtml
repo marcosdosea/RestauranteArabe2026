@@ -1,0 +1,59 @@
+@model IEnumerable<RestauranteWeb.Models.AtendimentoViewModel>
+
+@{
+    ViewData["Title"] = "Atendimentos";
+}
+
+<section>
+    <div>
+        <h1>Atendimentos</h1>
+        <p>Atendimentos iniciados nas mesas do restaurante.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-secondary">+ Iniciar atendimento</a>
+</section>
+
+@if (TempData["Error"] is string error)
+{
+    <p role="alert"><strong>@error</strong></p>
+}
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Mesa</th>
+            <th>Restaurante</th>
+            <th>Início</th>
+            <th>Status</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="6">Nenhum atendimento iniciado.</td>
+            </tr>
+        }
+        else
+        {
+            @foreach (var atendimento in Model)
+            {
+                <tr>
+                    <td>@atendimento.Id</td>
+                    <td>@atendimento.IdentificacaoMesa</td>
+                    <td>@atendimento.NomeRestaurante</td>
+                    <td>@atendimento.DataHoraInicio.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@atendimento.DescricaoStatus</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@atendimento.Id">Detalhes</a>
+                        |
+                        <a asp-action="Edit" asp-route-id="@atendimento.Id">Editar</a>
+                        |
+                        <a asp-action="Delete" asp-route-id="@atendimento.Id">Excluir</a>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
