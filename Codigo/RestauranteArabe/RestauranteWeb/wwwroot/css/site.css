@@ -172,6 +172,16 @@ main > section p {
     color: var(--color-neutral-coffee-500);
 }
 
+main > section h2 {
+    font-size: var(--font-size-22);
+    color: var(--color-neutral-charcoal-900);
+}
+
+main > dl + section {
+    margin-top: var(--space-32);
+    margin-bottom: var(--space-16);
+}
+
 /* ====== Botões ====== */
 
 .btn {

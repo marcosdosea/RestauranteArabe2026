@@ -1,0 +1,10 @@
+@model RestauranteWeb.Models.AtendimentoViewModel
+
+<div asp-validation-summary="ModelOnly"></div>
+<p>
+    <label asp-for="IdMesa"></label>
+    <select asp-for="IdMesa" asp-items="ViewBag.Mesas">
+        <option value="0">Selecione...</option>
+    </select>
+    <span asp-validation-for="IdMesa"></span>
+</p>
