@@ -4,6 +4,8 @@
     ViewData["Title"] = "Formas de Pagamento";
 }
 
+<link rel="stylesheet" href="~/lib/datatables.net/datatables.min.css" />
+
 <section>
     <div>
         <h1>Formas de Pagamento</h1>
@@ -17,7 +19,7 @@
     <p role="alert"><strong>@error</strong></p>
 }
 
-<table>
+<table class="table table-striped table-bordered display" id="tabelaFormasPagamento">
     <thead>
         <tr>
             <th>ID</th>
@@ -29,7 +31,7 @@
         @if (!Model.Any())
         {
             <tr>
-                <td colspan="3">Nenhuma forma de pagamento cadastrada.</td>
+                <td></td><td></td><td></td>
             </tr>
         }
         else
@@ -51,3 +53,23 @@
         }
     </tbody>
 </table>
+
+<p>@if (!Model.Any()) { <span>Nenhuma forma de pagamento cadastrada.</span> }</p>
+
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/datatables.net/dataTables.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#tabelaFormasPagamento').DataTable({
+                "language": {
+                    "url": "/lib/datatables.net/pt-BR.json"
+                },
+                "paging": true,
+                "searching": true,
+                "ordering": true,
+                "info": true
+            });
+        });
+    </script>
+}
