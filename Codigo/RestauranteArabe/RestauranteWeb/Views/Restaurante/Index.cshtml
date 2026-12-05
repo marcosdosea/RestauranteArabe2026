@@ -4,6 +4,8 @@
     ViewData["Title"] = "Restaurantes";
 }
 
+<link rel="stylesheet" href="~/lib/datatables.net/datatables.min.css" />
+
 <section>
     <div>
         <h1>Restaurantes</h1>
@@ -17,7 +19,7 @@
     <p role="alert"><strong>@error</strong></p>
 }
 
-<table>
+<table class="table table-striped table-bordered display" id="tabelaRestaurantes">
     <thead>
         <tr>
             <th>ID</th>
@@ -32,7 +34,7 @@
         @if (!Model.Any())
         {
             <tr>
-                <td colspan="6">Nenhum restaurante cadastrado.</td>
+                <td></td><td></td><td></td><td></td><td></td><td></td>
             </tr>
         }
         else
@@ -57,3 +59,23 @@
         }
     </tbody>
 </table>
+
+<p>@if (!Model.Any()) { <span>Nenhum restaurante cadastrado.</span> }</p>
+
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/datatables.net/dataTables.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#tabelaRestaurantes').DataTable({
+                "language": {
+                    "url": "/lib/datatables.net/pt-BR.json"
+                },
+                "paging": true,
+                "searching": true,
+                "ordering": true,
+                "info": true
+            });
+        });
+    </script>
+}

@@ -4,6 +4,8 @@
     ViewData["Title"] = "Itens do Cardápio";
 }
 
+<link rel="stylesheet" href="~/lib/datatables.net/datatables.min.css" />
+
 <section>
     <div>
         <h1>Cardápio</h1>
@@ -12,7 +14,7 @@
     <a asp-action="Create" class="btn btn-secondary">+ Novo item</a>
 </section>
 
-<table>
+<table class="table table-striped table-bordered display" id="tabelaItensCardapio">
     <thead>
         <tr>
             <th>ID</th>
@@ -28,7 +30,7 @@
         @if(!Model.Any())
         {
             <tr>
-                <td colspan="7">Nenhum item do cardápio cadastrado.</td>
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
             </tr>
         }
         else
@@ -52,3 +54,23 @@
         }
     </tbody>
 </table>
+
+<p>@if(!Model.Any()) { <span>Nenhum item do cardápio cadastrado.</span> }</p>
+
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/datatables.net/dataTables.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#tabelaItensCardapio').DataTable({
+                "language": {
+                    "url": "/lib/datatables.net/pt-BR.json"
+                },
+                "paging": true,
+                "searching": true,
+                "ordering": true,
+                "info": true
+            });
+        });
+    </script>
+}

@@ -16,10 +16,15 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5203e541-9d39-4984-a2e3-52c9f4747d6e" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.RestauranteArabe/.idea/jsonSchemas.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.RestauranteArabe/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.RestauranteArabe/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Views/Funcionario/Index.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Views/Funcionario/Index.cshtml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/RestauranteWeb/wwwroot/css/site.css" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/wwwroot/css/site.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Views/Atendimento/Index.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Views/Atendimento/Index.cshtml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Views/FormaPagamento/Index.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Views/FormaPagamento/Index.cshtml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Views/GrupoCardapio/Index.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Views/GrupoCardapio/Index.cshtml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Views/ItemCardapio/Index.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Views/ItemCardapio/Index.cshtml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Views/Mesa/Index.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Views/Mesa/Index.cshtml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Views/Restaurante/Index.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Views/Restaurante/Index.cshtml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Views/TipoFuncionario/Index.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Views/TipoFuncionario/Index.cshtml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Views/TipoRestaurante/Index.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Views/TipoRestaurante/Index.cshtml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
