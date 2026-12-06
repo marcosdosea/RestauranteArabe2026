@@ -147,7 +147,19 @@ header {
     align-items: center;
 }
 
-/* ============ Páginas de Cadastro (CRUD) ============ */
+.navbar-nav {
+    display: flex;
+    flex-direction: row;
+    gap: var(--space-20);
+    color: var(--color-neutral-coffee-600);
+    font-weight: var(--weight-semibold);
+}
+
+.navbar-nav:hover {
+    color: var(--color-neutral-coffee-400);
+}
+
+    /* ============ Páginas de Cadastro (CRUD) ============ */
 
 main {
     padding: var(--space-32);
@@ -370,4 +382,11 @@ main dt {
 main dd {
     margin: 0;
     color: var(--color-neutral-charcoal-700);
+}
+
+@media (min-width: 768px) {
+    header {
+        margin: 0 var(--space-16);
+        justify-content: end;
+    }
 }

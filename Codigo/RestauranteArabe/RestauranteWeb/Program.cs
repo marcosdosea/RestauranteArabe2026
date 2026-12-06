@@ -2,10 +2,8 @@ using Core;
 using Core.Service;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.EntityFrameworkCore;
 using RestauranteWeb.Areas.Identity.Data;
-using RestauranteWeb.Helpers;
 using Service;
 
 namespace RestauranteWeb
@@ -29,12 +27,10 @@ namespace RestauranteWeb
             builder.Services.AddScoped<IMesaService, MesaService>();
             builder.Services.AddScoped<IAtendimentoService, AtendimentoService>();
 
-            builder.Services.AddDbContext<RestauranteContext>(options =>
-                options.UseMySQL(builder.Configuration.GetConnectionString("RestauranteConnection") ?? throw new InvalidOperationException("Conexão com o banco de dados não foi possível.")));
+builder.Services.AddDbContext<RestauranteContext>(options =>
+    options.UseMySQL(builder.Configuration.GetConnectionString("RestauranteConnection") ?? throw new InvalidOperationException("Conexão com o banco de dados não foi possível.")));
 
-            builder.Services.AddTransient<IEmailSender, EmailSender>();
-
-            builder.Services.AddDbContext<IdentityContext>(options =>
+builder.Services.AddDbContext<IdentityContext>(options =>
                 options.UseMySQL(builder.Configuration.GetConnectionString("IdentityDatabase") ?? throw new InvalidOperationException("Conexão com o banco de dados não foi possível.")));
 
             builder.Services.AddDefaultIdentity<UsuarioIdentity>(

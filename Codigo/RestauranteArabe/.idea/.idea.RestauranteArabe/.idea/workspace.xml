@@ -16,12 +16,28 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5203e541-9d39-4984-a2e3-52c9f4747d6e" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/../../AnaliseProjeto/dump-criacao.sql" beforeDir="false" afterPath="$PROJECT_DIR$/../../AnaliseProjeto/dump-criacao.sql" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.RestauranteArabe/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.RestauranteArabe/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Data/UsuarioIdentity.cs" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Data/UsuarioIdentity.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/ConfirmEmail.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/ConfirmEmail.cshtml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/ConfirmEmail.cshtml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/ConfirmEmail.cshtml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/ForgotPassword.cshtml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/ForgotPassword.cshtml.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/ForgotPasswordConfirmation.cshtml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/ForgotPasswordConfirmation.cshtml.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/Login.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/Login.cshtml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/Logout.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/Logout.cshtml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/Register.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/Register.cshtml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/Register.cshtml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/Register.cshtml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/ResetPassword.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/ResetPassword.cshtml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/ResetPasswordConfirmation.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/ResetPasswordConfirmation.cshtml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Error.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Error.cshtml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Helpers/EmailSender.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/MigrationDB/IdentityContextModelSnapshot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/MigrationDB/IdentityContextModelSnapshot.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/RestauranteWeb/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/RestauranteWeb/RestauranteWeb.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/RestauranteWeb.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Views/Shared/_Layout.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Views/Shared/_Layout.cshtml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Views/Shared/_LoginPartial.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Views/Shared/_LoginPartial.cshtml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/RestauranteWeb/appsettings.json" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/appsettings.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/RestauranteWeb/wwwroot/favicon.ico" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/wwwroot/css/site.css" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/wwwroot/css/site.css" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -36,12 +52,11 @@
   </component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/78392888e95a4b7c90c6abf02df21723fc0eb7a316153733fd54a524ce2d2f3/DbContext.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/cd856ab0648a6edbcf5e9ac9734c94fdb4487775fb823f1e3e32bf308d62ec33/RazorPage.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/RestauranteWeb/Controllers/GrupoCardapioController.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/RestauranteWeb/Mappers/GrupoCardapioMapper.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/RestauranteWeb/Models/GrupoCardapioViewModel.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Service/GrupoCardapioService.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/ServiceTests/Test1.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/TestProject1/Test1.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="ProjectColorInfo">{
