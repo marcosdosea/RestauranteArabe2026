@@ -363,3 +363,157 @@ main dd {
     margin: 0;
     color: var(--color-neutral-charcoal-700);
 }
+
+
+/* ============ Modal de Pagamento ============ */
+
+.pagamento-modal .modal-content {
+    border: none;
+    border-radius: 10px;
+    color: var(--color-neutral-coffee-600);
+}
+
+.pagamento-modal .modal-header {
+    padding: var(--space-20) var(--space-24) var(--space-12);
+}
+
+.pagamento-modal .modal-title {
+    font-family: var(--font-primary);
+    font-size: var(--font-size-28);
+    font-weight: var(--weight-semibold);
+}
+
+.pagamento-modal .modal-body {
+    padding: var(--space-16) var(--space-24);
+}
+
+.pagamento-modal .modal-footer {
+    padding: var(--space-16) var(--space-24);
+}
+
+.pagamento-modal .resumo-pagamento {
+    padding: var(--space-16);
+    margin-bottom: var(--space-24);
+    border-radius: 8px;
+    background-color: var(--color-neutral-sand-100);
+}
+
+.pagamento-modal .resumo-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-16);
+    font-size: var(--font-size-14);
+}
+
+.pagamento-modal .resumo-titulo strong {
+    font-family: var(--font-primary);
+    font-size: var(--font-size-18);
+    white-space: nowrap;
+}
+
+.pagamento-modal .resumo-composicao {
+    margin-top: var(--space-8);
+    margin-bottom: var(--space-16);
+    font-size: var(--font-size-12);
+    color: var(--color-neutral-coffee-500);
+}
+
+.pagamento-modal .resumo-valores {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-12);
+    font-size: var(--font-size-14);
+}
+
+.pagamento-modal .resumo-valores strong {
+    font-weight: var(--weight-semibold);
+}
+
+.pagamento-modal .valor-pago {
+    color: var(--color-brand-emerald);
+}
+
+.pagamento-modal .barra-pagamento {
+    height: 8px;
+    margin-top: var(--space-16);
+    border-radius: 50px;
+    background-color: var(--color-neutral-sand-200);
+}
+
+.pagamento-modal .barra-pagamento .progress-bar {
+    border-radius: 50px;
+    background-color: var(--color-brand-emerald);
+}
+
+.pagamento-modal .progresso-descricao {
+    display: block;
+    margin-top: var(--space-4);
+    font-size: var(--font-size-12);
+    color: var(--color-neutral-coffee-500);
+}
+
+.pagamento-modal form {
+    width: 100%;
+    max-width: none;
+    margin-bottom: var(--space-24);
+}
+
+.pagamento-modal form label {
+    font-size: var(--font-size-14);
+    font-weight: var(--weight-semibold);
+}
+
+.pagamento-modal .botoes-valor {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    margin-bottom: var(--space-16);
+}
+
+.pagamento-modal .campo-valor .form-text {
+    margin-top: var(--space-8);
+    font-size: var(--font-size-12);
+    color: var(--color-neutral-coffee-500);
+}
+
+.pagamento-modal .historico-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-12);
+    margin: var(--space-24) 0 var(--space-16);
+}
+
+.pagamento-modal .historico-cabecalho h2 {
+    margin: 0;
+    font-family: var(--font-primary);
+    font-size: var(--font-size-22);
+    font-weight: var(--weight-semibold);
+}
+
+.pagamento-modal .contador-pagamentos {
+    padding: var(--space-4) var(--space-12);
+    border-radius: 50px;
+    background-color: var(--color-neutral-sand-100);
+    font-size: var(--font-size-12);
+    white-space: nowrap;
+}
+
+.pagamento-modal .mensagem-sem-pagamentos {
+    padding: var(--space-16);
+    border-radius: 8px;
+    background-color: var(--color-neutral-sand-100);
+}
+
+@media (max-width: 576px) {
+    .pagamento-modal .modal-title {
+        font-size: var(--font-size-22);
+    }
+
+    .pagamento-modal .modal-footer .btn {
+        flex: 1;
+    }
+}
+
