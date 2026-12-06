@@ -139,6 +139,14 @@ body {
     --color-neutral-white: #FFFFFF;
 }
 
+/* ============ Header ============ */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
 /* ============ Páginas de Cadastro (CRUD) ============ */
 
 main {
