@@ -1,0 +1,69 @@
+@model RestauranteWeb.Models.PedidoViewModel
+
+@{
+    ViewData["Title"] = "Detalhes do pedido";
+}
+
+<section>
+    <h1>Detalhes do pedido</h1>
+</section>
+
+@if (TempData["Error"] is string error)
+{
+    <p role="alert"><strong>@error</strong></p>
+}
+
+<dl>
+    <dt>ID</dt>
+    <dd>@Html.DisplayFor(model => model.Id)</dd>
+    <dt>@Html.DisplayNameFor(model => model.IdAtendimento)</dt>
+    <dd>#@Model.IdAtendimento</dd>
+    <dt>@Html.DisplayNameFor(model => model.IdentificacaoMesa)</dt>
+    <dd>@Html.DisplayFor(model => model.IdentificacaoMesa)</dd>
+    <dt>@Html.DisplayNameFor(model => model.NomeRestaurante)</dt>
+    <dd>@Html.DisplayFor(model => model.NomeRestaurante)</dd>
+    <dt>@Html.DisplayNameFor(model => model.NomeGarcom)</dt>
+    <dd>@Html.DisplayFor(model => model.NomeGarcom)</dd>
+    <dt>@Html.DisplayNameFor(model => model.DescricaoStatus)</dt>
+    <dd>@Html.DisplayFor(model => model.DescricaoStatus)</dd>
+    <dt>@Html.DisplayNameFor(model => model.DataHoraSolicitacao)</dt>
+    <dd>@Model.DataHoraSolicitacao.ToString("dd/MM/yyyy HH:mm")</dd>
+    <dt>@Html.DisplayNameFor(model => model.DaaHoraAtendimento)</dt>
+    <dd>@(Model.Status == "A" ? Model.DaaHoraAtendimento.ToString("dd/MM/yyyy HH:mm") : "—")</dd>
+    <dt>@Html.DisplayNameFor(model => model.Total)</dt>
+    <dd>@Model.Total.ToString("C2")</dd>
+</dl>
+
+<section>
+    <div>
+        <h2>Itens</h2>
+        <p>Itens do cardápio solicitados neste pedido.</p>
+    </div>
+</section>
+
+<table>
+    <thead>
+        <tr>
+            <th>Item</th>
+            <th>Quantidade</th>
+            <th>Preço unitário</th>
+            <th>Subtotal</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Itens)
+        {
+            <tr>
+                <td>@item.NomeItem</td>
+                <td>@item.Quantidade.ToString("0.##")</td>
+                <td>@item.PrecoUnitario.ToString("C2")</td>
+                <td>@item.Subtotal.ToString("C2")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<nav>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Editar</a>
+    <a asp-controller="Atendimento" asp-action="Details" asp-route-id="@Model.IdAtendimento" class="btn btn-outline">Voltar ao atendimento</a>
+</nav>

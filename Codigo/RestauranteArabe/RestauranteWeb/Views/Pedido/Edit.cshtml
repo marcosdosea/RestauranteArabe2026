@@ -1,0 +1,26 @@
+@model RestauranteWeb.Models.PedidoViewModel
+
+@{
+    ViewData["Title"] = "Editar pedido";
+}
+
+<section>
+    <div>
+        <h1>Editar pedido #@Model.Id</h1>
+        <p>Mesa @Model.IdentificacaoMesa · @Model.NomeRestaurante · Atendimento #@Model.IdAtendimento</p>
+    </div>
+</section>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+    <partial name="_Campos" model="Model" />
+    <nav>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a asp-controller="Atendimento" asp-action="Details" asp-route-id="@Model.IdAtendimento" class="btn btn-outline">Voltar</a>
+    </nav>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <partial name="_ScriptsItens" />
+}
