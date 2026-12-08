@@ -1,0 +1,83 @@
+@model RestauranteWeb.Models.PedidoViewModel
+
+@{
+    var itensCardapio = (IEnumerable<SelectListItem>?)ViewBag.Itens ?? Enumerable.Empty<SelectListItem>();
+}
+
+<input type="hidden" asp-for="IdAtendimento" />
+<div asp-validation-summary="ModelOnly"></div>
+
+<p>
+    <label asp-for="IdGarcom"></label>
+    <select asp-for="IdGarcom" asp-items="ViewBag.Garcons">
+        <option value="0">Selecione...</option>
+    </select>
+    <span asp-validation-for="IdGarcom"></span>
+</p>
+
+@if (Model.Id != 0)
+{
+    <p>
+        <label asp-for="Status"></label>
+        <select asp-for="Status" asp-items="ViewBag.Status"></select>
+        <span asp-validation-for="Status"></span>
+    </p>
+}
+
+<p>
+    <label>Itens do pedido</label>
+</p>
+
+<table id="tabelaItens">
+    <thead>
+        <tr>
+            <th>Item</th>
+            <th>Quantidade</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (var i = 0; i < Model.Itens.Count; i++)
+        {
+            <tr>
+                <td>
+                    <select asp-for="Itens[i].IdItemCardapio" asp-items="itensCardapio">
+                        <option value="0">Selecione...</option>
+                    </select>
+                </td>
+                <td>
+                    <input asp-for="Itens[i].Quantidade" type="number" min="1" max="999" step="1"
+                           value="@Model.Itens[i].Quantidade.ToString("0")" />
+                    <span asp-validation-for="Itens[i].Quantidade"></span>
+                </td>
+                <td>
+                    <button type="button" class="btn btn-outline" data-remover-item>Remover</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<template id="modeloItem">
+    <tr>
+        <td>
+            <select name="Itens[__i__].IdItemCardapio">
+                <option value="0">Selecione...</option>
+                @foreach (var item in itensCardapio)
+                {
+                    <option value="@item.Value">@item.Text</option>
+                }
+            </select>
+        </td>
+        <td>
+            <input name="Itens[__i__].Quantidade" type="number" min="1" max="999" step="1" value="1" />
+        </td>
+        <td>
+            <button type="button" class="btn btn-outline" data-remover-item>Remover</button>
+        </td>
+    </tr>
+</template>
+
+<nav>
+    <button type="button" class="btn btn-secondary" id="adicionarItem">+ Adicionar item</button>
+</nav>

@@ -36,6 +36,10 @@
         <h2>Pedidos</h2>
         <p>Pedidos registrados neste atendimento.</p>
     </div>
+    @if (Model.Status == "I")
+    {
+        <a asp-controller="Pedido" asp-action="Create" asp-route-idAtendimento="@Model.Id" class="btn btn-secondary">+ Novo pedido</a>
+    }
 </section>
 
 <table>
@@ -45,13 +49,14 @@
             <th>Solicitado em</th>
             <th>Garçom</th>
             <th>Status</th>
+            <th>Ações</th>
         </tr>
     </thead>
     <tbody>
         @if (!Model.Pedidos.Any())
         {
             <tr>
-                <td colspan="4">Nenhum pedido registrado.</td>
+                <td colspan="5">Nenhum pedido registrado.</td>
             </tr>
         }
         else
@@ -63,6 +68,16 @@
                     <td>@pedido.DataHoraSolicitacao.ToString("dd/MM/yyyy HH:mm")</td>
                     <td>@pedido.NomeGarcom</td>
                     <td>@pedido.DescricaoStatus</td>
+                    <td>
+                        <a asp-controller="Pedido" asp-action="Details" asp-route-id="@pedido.Id">Detalhes</a>
+                        @if (Model.Status == "I")
+                        {
+                            <span>|</span>
+                            <a asp-controller="Pedido" asp-action="Edit" asp-route-id="@pedido.Id">Editar</a>
+                            <span>|</span>
+                            <a asp-controller="Pedido" asp-action="Delete" asp-route-id="@pedido.Id">Excluir</a>
+                        }
+                    </td>
                 </tr>
             }
         }

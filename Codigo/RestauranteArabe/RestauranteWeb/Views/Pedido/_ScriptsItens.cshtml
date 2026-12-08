@@ -1,0 +1,36 @@
+<script>
+    (function () {
+        const corpo = document.querySelector("#tabelaItens tbody");
+        const modelo = document.getElementById("modeloItem");
+
+        // Renumera os campos para que o ASP.NET receba Itens[0], Itens[1], ... sem buracos.
+        function renumerar() {
+            corpo.querySelectorAll("tr").forEach(function (linha, indice) {
+                linha.querySelectorAll("[name^='Itens[']").forEach(function (campo) {
+                    campo.name = campo.name.replace(/Itens\[[^\]]*\]/, "Itens[" + indice + "]");
+                    campo.removeAttribute("id");
+                });
+            });
+        }
+
+        document.getElementById("adicionarItem").addEventListener("click", function () {
+            corpo.appendChild(modelo.content.cloneNode(true));
+            renumerar();
+        });
+
+        corpo.addEventListener("click", function (evento) {
+            const botao = evento.target.closest("[data-remover-item]");
+            if (!botao) return;
+
+            if (corpo.querySelectorAll("tr").length === 1) {
+                const linha = botao.closest("tr");
+                linha.querySelector("select").value = "0";
+                linha.querySelector("input").value = "1";
+                return;
+            }
+
+            botao.closest("tr").remove();
+            renumerar();
+        });
+    })();
+</script>
