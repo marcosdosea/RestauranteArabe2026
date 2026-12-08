@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using RestauranteWeb.Areas.Identity.Data;
+using RestauranteWeb.Helpers;
 using Service;
 
 namespace RestauranteWeb
@@ -26,6 +27,9 @@ namespace RestauranteWeb
             builder.Services.AddScoped<IItemCardapioService, ItemCardapioService>();
             builder.Services.AddScoped<IMesaService, MesaService>();
             builder.Services.AddScoped<IAtendimentoService, AtendimentoService>();
+
+            builder.Services.AddHttpContextAccessor();
+            builder.Services.AddScoped<UsuarioAtual>();
 
 builder.Services.AddDbContext<RestauranteContext>(options =>
     options.UseMySQL(builder.Configuration.GetConnectionString("RestauranteConnection") ?? throw new InvalidOperationException("Conexão com o banco de dados não foi possível.")));
@@ -67,7 +71,22 @@ builder.Services.AddDbContext<IdentityContext>(options =>
                 options.SlidingExpiration = true;
             });
 
+            builder.Services.Configure<SecurityStampValidatorOptions>(options =>
+                options.ValidationInterval = TimeSpan.Zero);
+
             var app = builder.Build();
+
+            using (var scope = app.Services.CreateScope())
+            {
+                var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+                foreach (var perfil in new[] { "admin", "user" })
+                {
+                    if (!roleManager.RoleExistsAsync(perfil).GetAwaiter().GetResult())
+                    {
+                        roleManager.CreateAsync(new IdentityRole(perfil)).GetAwaiter().GetResult();
+                    }
+                }
+            }
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())

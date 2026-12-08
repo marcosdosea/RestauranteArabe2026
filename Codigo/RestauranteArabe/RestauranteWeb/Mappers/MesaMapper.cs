@@ -8,7 +8,9 @@ public class MesaMapper
 {
     public static MesaViewModel ToViewModel(Mesa mesa)
     {
-        return mesa.Adapt<MesaViewModel>();
+        var viewModel = mesa.Adapt<MesaViewModel>();
+        viewModel.NomeRestaurante = mesa.IdRestauranteNavigation?.Nome;
+        return viewModel;
     }
 
     public static Mesa ToEntity(MesaViewModel mesaViewModel)

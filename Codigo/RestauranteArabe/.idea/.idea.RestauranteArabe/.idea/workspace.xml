@@ -19,25 +19,36 @@
       <change beforePath="$PROJECT_DIR$/../../AnaliseProjeto/dump-criacao.sql" beforeDir="false" afterPath="$PROJECT_DIR$/../../AnaliseProjeto/dump-criacao.sql" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.RestauranteArabe/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.RestauranteArabe/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Data/UsuarioIdentity.cs" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Data/UsuarioIdentity.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/ConfirmEmail.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/ConfirmEmail.cshtml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/ConfirmEmail.cshtml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/ConfirmEmail.cshtml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/ForgotPassword.cshtml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/ForgotPassword.cshtml.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/ForgotPasswordConfirmation.cshtml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/ForgotPasswordConfirmation.cshtml.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/Login.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/Login.cshtml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/Logout.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/Logout.cshtml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/ConfirmEmail.cshtml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/ConfirmEmail.cshtml.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/Login.cshtml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/Login.cshtml.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/Register.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/Register.cshtml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/Register.cshtml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/Register.cshtml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/ResetPassword.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/ResetPassword.cshtml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/ResetPasswordConfirmation.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/ResetPasswordConfirmation.cshtml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Error.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Error.cshtml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Helpers/EmailSender.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/ResetPassword.cshtml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/ResetPassword.cshtml.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/ResetPasswordConfirmation.cshtml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Areas/Identity/Pages/Account/ResetPasswordConfirmation.cshtml.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Controllers/AtendimentoController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Controllers/AtendimentoController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Controllers/FormaPagamentoController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Controllers/FormaPagamentoController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Controllers/FuncionarioController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Controllers/FuncionarioController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Controllers/GrupoCardapioController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Controllers/GrupoCardapioController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Controllers/HomeController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Controllers/HomeController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Controllers/ItemCardapioController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Controllers/ItemCardapioController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Controllers/MesaController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Controllers/MesaController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Controllers/RestauranteController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Controllers/RestauranteController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Controllers/TipoFuncionarioController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Controllers/TipoFuncionarioController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Controllers/TipoRestauranteController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Controllers/TipoRestauranteController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Mappers/MesaMapper.cs" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Mappers/MesaMapper.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/RestauranteWeb/MigrationDB/IdentityContextModelSnapshot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/MigrationDB/IdentityContextModelSnapshot.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/RestauranteWeb/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Views/Home/Index.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Views/Home/Index.cshtml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Views/Restaurante/Details.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Views/Restaurante/Details.cshtml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Views/Restaurante/Index.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Views/Restaurante/Index.cshtml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/RestauranteWeb/Views/Shared/_Layout.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Views/Shared/_Layout.cshtml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/RestauranteWeb/Views/Shared/_LoginPartial.cshtml" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/Views/Shared/_LoginPartial.cshtml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/RestauranteWeb/appsettings.json" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/appsettings.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/RestauranteWeb/wwwroot/css/site.css" beforeDir="false" afterPath="$PROJECT_DIR$/RestauranteWeb/wwwroot/css/site.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Service/MesaService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Service/MesaService.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

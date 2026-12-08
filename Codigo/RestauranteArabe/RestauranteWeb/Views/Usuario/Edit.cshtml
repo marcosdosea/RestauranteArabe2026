@@ -1,0 +1,41 @@
+@model RestauranteWeb.Models.UsuarioViewModel
+
+@{
+    ViewData["Title"] = "Editar usuário";
+}
+
+<section>
+    <h1>Editar usuário</h1>
+</section>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div class="form-floating mb-3">
+        <input asp-for="Nome" class="form-control" autocomplete="name" aria-required="true" placeholder="Nome completo" />
+        <label asp-for="Nome" class="form-label">Nome</label>
+        <span asp-validation-for="Nome" class="text-danger"></span>
+    </div>
+    <div class="form-floating mb-3">
+        <input asp-for="Email" class="form-control" autocomplete="username" aria-required="true" placeholder="seu@email.com" />
+        <label asp-for="Email" class="form-label">E-mail</label>
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+    <div class="form-floating mb-3">
+        <select asp-for="Perfil" class="form-control" asp-items="ViewBag.Perfis"></select>
+        <label asp-for="Perfil" class="form-label">Perfil</label>
+        <span asp-validation-for="Perfil" class="text-danger"></span>
+    </div>
+    <div class="form-floating mb-3">
+        <select asp-for="IdRestaurante" class="form-control" asp-items="ViewBag.Restaurantes"></select>
+        <label asp-for="IdRestaurante" class="form-label">Restaurante</label>
+        <span asp-validation-for="IdRestaurante" class="text-danger"></span>
+    </div>
+    <nav>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a asp-action="Index" class="btn btn-outline">Voltar</a>
+    </nav>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

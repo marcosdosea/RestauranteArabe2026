@@ -1,32 +1,40 @@
 using Core;
 using Core.Service;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using RestauranteWeb.Helpers;
 using RestauranteWeb.Mappers;
 using RestauranteWeb.Models;
 
 namespace RestauranteWeb.Controllers;
 
+[Authorize]
 public class FuncionarioController : Controller
 {
     private readonly IFuncionarioService _service;
     private readonly IRestauranteService _restauranteService;
     private readonly ITipoFuncionario _tipoFuncionarioService;
+    private readonly UsuarioAtual _usuarioAtual;
 
     public FuncionarioController(
         IFuncionarioService service,
         IRestauranteService restauranteService,
-        ITipoFuncionario tipoFuncionarioService)
+        ITipoFuncionario tipoFuncionarioService,
+        UsuarioAtual usuarioAtual)
     {
         _service = service;
         _restauranteService = restauranteService;
         _tipoFuncionarioService = tipoFuncionarioService;
+        _usuarioAtual = usuarioAtual;
     }
 
     public IActionResult Index()
     {
-        var funcionarios = _service.GetAll().Select(funcionario => funcionario.ToViewModel());
+        var funcionarios = _service.GetAll()
+            .Where(x => _usuarioAtual.PodeAcessar(x.IdRestaurante))
+            .Select(funcionario => funcionario.ToViewModel());
         return View(funcionarios);
     }
 
@@ -38,7 +46,11 @@ public class FuncionarioController : Controller
         }
 
         var funcionario = _service.Get(id.Value);
-        return funcionario is null ? NotFound() : View(funcionario.ToViewModel());
+        if (funcionario is null || !_usuarioAtual.PodeAcessar(funcionario.IdRestaurante))
+        {
+            return NotFound();
+        }
+        return View(funcionario.ToViewModel());
     }
 
     public IActionResult Create()
@@ -57,6 +69,11 @@ public class FuncionarioController : Controller
             return View(viewModel);
         }
 
+        if (!_usuarioAtual.PodeAcessar(viewModel.IdRestaurante))
+        {
+            return NotFound();
+        }
+
         Normalizar(viewModel);
         _service.Create(viewModel.ToEntity());
         return RedirectToAction(nameof(Index));
@@ -70,7 +87,7 @@ public class FuncionarioController : Controller
         }
 
         var funcionario = _service.Get(id.Value);
-        if (funcionario is null)
+        if (funcionario is null || !_usuarioAtual.PodeAcessar(funcionario.IdRestaurante))
         {
             return NotFound();
         }
@@ -94,6 +111,11 @@ public class FuncionarioController : Controller
             return View(viewModel);
         }
 
+        if (!_usuarioAtual.PodeAcessar(viewModel.IdRestaurante))
+        {
+            return NotFound();
+        }
+
         if (_service.Get(id) is null)
         {
             return NotFound();
@@ -112,14 +134,19 @@ public class FuncionarioController : Controller
         }
 
         var funcionario = _service.Get(id.Value);
-        return funcionario is null ? NotFound() : View(funcionario.ToViewModel());
+        if (funcionario is null || !_usuarioAtual.PodeAcessar(funcionario.IdRestaurante))
+        {
+            return NotFound();
+        }
+        return View(funcionario.ToViewModel());
     }
 
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public IActionResult DeleteConfirmed(uint id)
     {
-        if (_service.Get(id) is null)
+        var funcionario = _service.Get(id);
+        if (funcionario is null || !_usuarioAtual.PodeAcessar(funcionario.IdRestaurante))
         {
             return NotFound();
         }
@@ -138,7 +165,8 @@ public class FuncionarioController : Controller
 
     private void CarregarListas()
     {
-        ViewBag.Restaurantes = new SelectList(_restauranteService.GetAll(), nameof(Restaurante.Id), nameof(Restaurante.Nome));
+        ViewBag.Restaurantes = new SelectList(_restauranteService.GetAll()
+            .Where(r => _usuarioAtual.PodeAcessar(r.Id)), nameof(Restaurante.Id), nameof(Restaurante.Nome));
         ViewBag.TiposFuncionario = new SelectList(
             _tipoFuncionarioService.GetAll().OrderBy(tipoFuncionario => tipoFuncionario.Nome),
             nameof(Tipofuncionario.Id),

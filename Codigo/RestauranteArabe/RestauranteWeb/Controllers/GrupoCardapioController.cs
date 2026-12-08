@@ -1,10 +1,12 @@
 using Core.Service;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RestauranteWeb.Mappers;
 using RestauranteWeb.Models;
 
 namespace RestauranteWeb.Controllers;
 
+[Authorize(Roles = "admin")]
 public class GrupoCardapioController : Controller
 {
     private readonly IGrupoCardapioService grupoCardapioService;

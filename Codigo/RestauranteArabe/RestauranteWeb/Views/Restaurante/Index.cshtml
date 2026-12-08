@@ -11,7 +11,10 @@
         <h1>Restaurantes</h1>
         <p>Restaurantes que utilizam a plataforma.</p>
     </div>
+@if (User.IsInRole("admin"))
+{
     <a asp-action="Create" class="btn btn-secondary">+ Novo restaurante</a>
+}
 </section>
 
 @if (TempData["Error"] is string error)
@@ -49,10 +52,13 @@
                     <td>@(restaurante.Cidade ?? "—")</td>
                     <td>
                         <a asp-action="Details" asp-route-id="@restaurante.Id">Detalhes</a>
-                        |
-                        <a asp-action="Edit" asp-route-id="@restaurante.Id">Editar</a>
-                        |
-                        <a asp-action="Delete" asp-route-id="@restaurante.Id">Excluir</a>
+@if (User.IsInRole("admin"))
+{
+    <text>|</text>
+    <a asp-action="Edit" asp-route-id="@restaurante.Id">Editar</a>
+    <text>|</text>
+    <a asp-action="Delete" asp-route-id="@restaurante.Id">Excluir</a>
+}
                     </td>
                 </tr>
             }

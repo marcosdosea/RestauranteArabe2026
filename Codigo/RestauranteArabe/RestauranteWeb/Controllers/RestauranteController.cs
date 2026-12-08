@@ -1,29 +1,37 @@
 using Core;
 using Core.Service;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using RestauranteWeb.Helpers;
 using RestauranteWeb.Mappers;
 using RestauranteWeb.Models;
 
 namespace RestauranteWeb.Controllers;
 
+[Authorize]
 public class RestauranteController : Controller
 {
     private readonly IRestauranteService _service;
     private readonly ITipoRestauranteService _tipoRestauranteService;
+    private readonly UsuarioAtual _usuarioAtual;
 
     public RestauranteController(
         IRestauranteService service,
-        ITipoRestauranteService tipoRestauranteService)
+        ITipoRestauranteService tipoRestauranteService,
+        UsuarioAtual usuarioAtual)
     {
         _service = service;
         _tipoRestauranteService = tipoRestauranteService;
+        _usuarioAtual = usuarioAtual;
     }
 
     public IActionResult Index()
     {
-        var restaurantes = _service.GetAll().Select(restaurante => restaurante.ToViewModel());
+        var restaurantes = _service.GetAll()
+            .Where(restaurante => _usuarioAtual.PodeAcessar(restaurante.Id))
+            .Select(restaurante => restaurante.ToViewModel());
         return View(restaurantes);
     }
 
@@ -35,9 +43,14 @@ public class RestauranteController : Controller
         }
 
         var restaurante = _service.Get(id.Value);
-        return restaurante is null ? NotFound() : View(restaurante.ToViewModel());
+        if (restaurante is null || !_usuarioAtual.PodeAcessar(restaurante.Id))
+        {
+            return NotFound();
+        }
+        return View(restaurante.ToViewModel());
     }
 
+    [Authorize(Roles = "admin")]
     public IActionResult Create()
     {
         CarregarListas();
@@ -46,6 +59,7 @@ public class RestauranteController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "admin")]
     public IActionResult Create(RestauranteViewModel viewModel)
     {
         if (!ModelState.IsValid)
@@ -59,6 +73,7 @@ public class RestauranteController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    [Authorize(Roles = "admin")]
     public IActionResult Edit(uint? id)
     {
         if (id is null)
@@ -78,6 +93,7 @@ public class RestauranteController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "admin")]
     public IActionResult Edit(uint id, RestauranteViewModel viewModel)
     {
         if (id != viewModel.Id)
@@ -101,6 +117,7 @@ public class RestauranteController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    [Authorize(Roles = "admin")]
     public IActionResult Delete(uint? id)
     {
         if (id is null)
@@ -114,6 +131,7 @@ public class RestauranteController : Controller
 
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "admin")]
     public IActionResult DeleteConfirmed(uint id)
     {
         if (_service.Get(id) is null)

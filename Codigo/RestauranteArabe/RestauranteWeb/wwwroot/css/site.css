@@ -150,6 +150,7 @@ header {
 .navbar-nav {
     display: flex;
     flex-direction: row;
+    align-items: center;
     gap: var(--space-20);
     color: var(--color-neutral-coffee-600);
     font-weight: var(--weight-semibold);

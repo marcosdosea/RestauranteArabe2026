@@ -45,7 +45,7 @@ namespace RestauranteWeb.Areas.Identity.Pages.Account
             [Required]
             [StringLength(100, ErrorMessage = "O {0} deve ter no máximo {1} caracteres.")]
             [Display(Name = "Nome")]
-            public string Name { get; set; }
+            public string Nome { get; set; }
 
             [Required]
             [EmailAddress]
@@ -78,12 +78,15 @@ namespace RestauranteWeb.Areas.Identity.Pages.Account
 
                 await _userStore.SetUserNameAsync(user, Input.Email, CancellationToken.None);
                 await _emailStore.SetEmailAsync(user, Input.Email, CancellationToken.None);
-                user.Name = Input.Name;
+                user.Nome = Input.Nome;
                 var result = await _userManager.CreateAsync(user, Input.Password);
 
                 if (result.Succeeded)
                 {
                     _logger.LogInformation("User created a new account with password.");
+
+                    // Todo novo cadastro recebe o perfil user
+                    await _userManager.AddToRoleAsync(user, "user");
 
                     await _signInManager.SignInAsync(user, isPersistent: false);
                     return LocalRedirect(returnUrl);

@@ -34,6 +34,9 @@
 </dl>
 
 <nav>
+@if (User.IsInRole("admin"))
+{
     <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Editar</a>
+}
     <a asp-action="Index" class="btn btn-outline">Voltar</a>
 </nav>
