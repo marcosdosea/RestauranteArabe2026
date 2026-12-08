@@ -1,0 +1,170 @@
+﻿@using System.Globalization
+@model RestauranteWeb.Models.PagamentoViewModel
+
+@{
+    var emAberto = Model.SaldoRestante > 0;
+
+    var percentualPago = Model.TotalAtendimento > 0
+        ? (int)Math.Round(Model.TotalPago / Model.TotalAtendimento * 100)
+        : 0;
+
+    var percentualServico = Model.TotalConta > 0
+        ? Model.TotalServico / Model.TotalConta * 100
+        : 0;
+}
+
+<div class="modal fade pagamento-modal" id="pagamentoModal" tabindex="-1" aria-labelledby="pagamentoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <div>
+                    <small class="text-muted">
+                        PAGAMENTO / MESA #@Model.IdentificacaoMesa / ATENDIMENTO #@Model.IdAtendimento
+                    </small>
+                    <h1 class="modal-title" id="pagamentoModalLabel">Registrar pagamento</h1>
+                </div>
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+            </div>
+
+            <div class="modal-body">
+                @if(TempData["Sucesso"] != null)
+                {
+                    <div class="alert alert-success">@TempData["Sucesso"]</div>
+                }
+
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="resumo-pagamento">
+                    <div class="resumo-titulo">
+                        <span>Conta + serviço - desconto</span>
+                        <strong>@Model.TotalAtendimento.ToString("C2")</strong>
+                    </div>
+
+                    <div class="resumo-composicao">
+                        @Model.TotalConta.ToString("C2") + @Model.TotalServico.ToString("C2") (@percentualServico.ToString("N0")%) - @Model.TotalDesconto.ToString("C2")
+                    </div>
+
+                    <div class="resumo-valores">
+                        <div class="valor-pago">
+                            <span>Pago:</span>
+                            <strong>@Model.TotalPago.ToString("C2")</strong>
+                        </div>
+
+                        <div>
+                            <span>Restante:</span>
+                            <strong>@Model.SaldoRestante.ToString("C2")</strong>
+                        </div>
+                    </div>
+
+                    <div class="progress barra-pagamento">
+                        <div class="progress-bar"
+                             role="progressbar"
+                             style="width:@percentualPago%"
+                             aria-valuenow="@percentualPago"
+                             aria-valuemin="0"
+                             aria-valuemax="100"></div>
+                    </div>
+
+                    <small class="progresso-descricao">
+                        @percentualPago% pago
+                        @if(Model.TotalAtendimento == 0)
+                        {
+                            <span> · aguardando primeiro pagamento</span>
+                        }
+                    </small>
+                </div>
+
+                @if(emAberto)
+                {
+                    <form id="formPagamento" asp-controller="Pagamento" asp-action="Create" method="post" novalidate>
+                        <input type="hidden" asp-for="IdAtendimento" />
+
+                        <div class="mb-3">
+                            <label asp-for="IdFormaPagamento" class="form-label"></label>
+                            <select asp-for="IdFormaPagamento" asp-items="Model.ListaFormasPagamento" class="form-select">
+                                <option value="">Selecione a forma de pagamento...</option>
+                            </select>
+                            <span asp-validation-for="IdFormaPagamento" class="text-danger"></span>
+                        </div>
+
+                        <div class="botoes-valor">
+                            <button type="button" class="btn btn-secondary"
+                                    data-payment-value="@Model.SaldoRestante.ToString(CultureInfo.InvariantCulture)">
+                                Total
+                            </button>
+
+                            <button type="button" class="btn btn-secondary"
+                                    data-payment-value="@((Model.SaldoRestante / 2).ToString("0.00", CultureInfo.InvariantCulture))">
+                                Metade
+                            </button>
+
+                            <button type="button" class="btn btn-secondary" id="outroValor">Outro valor</button>
+                        </div>
+
+                        <div class="campo-valor">
+                            <label asp-for="Valor" class="form-label"></label>
+                            <input asp-for="Valor" type="number" step="0.01" min="0.01" max="@Model.SaldoRestante"
+                                   class="form-control" placeholder="Informe o valor" />
+                            <span asp-validation-for="Valor" class="text-danger"></span>
+                            <div class="form-text">A mesa permanece aberta até quitar o saldo.</div>
+                        </div>
+                    </form>
+                }
+                else
+                {
+                    <div class="alert alert-success">
+                        Este atendimento já está totalmente pago. Aguarde a finalização do atendimento.
+                    </div>
+                }
+
+                <div class="historico-cabecalho">
+                    <h2>Histórico de pagamentos</h2>
+                    <span class="contador-pagamentos">@Model.HistoricoPagamentos.Count registros</span>
+                </div>
+
+                @if(Model.HistoricoPagamentos.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-sm table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Data e hora</th>
+                                    <th>Forma de pagamento</th>
+                                    <th class="text-end">Valor</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach(var pagamento in Model.HistoricoPagamentos)
+                                {
+                                    <tr>
+                                        <td>@pagamento.DataHora.ToString("dd/MM/yyyy HH:mm")</td>
+                                        <td>@pagamento.NomeFormaPagamento</td>
+                                        <td class="text-end">@pagamento.Valor.ToString("C2")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="mensagem-sem-pagamentos">
+                        <small>Nenhum pagamento registrado neste atendimento.</small>
+                    </div>
+                }
+            </div>
+
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Voltar à conta</button>
+
+                @if(emAberto)
+                {
+                    <button type="submit" form="formPagamento" class="btn btn-primary">
+                        ✓ Registrar pagamento
+                    </button>
+                }
+            </div>
+        </div>
+    </div>
+</div>

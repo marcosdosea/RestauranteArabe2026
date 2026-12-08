@@ -53,6 +53,15 @@
                         <a asp-action="Edit" asp-route-id="@atendimento.Id">Editar</a>
                         |
                         <a asp-action="Delete" asp-route-id="@atendimento.Id">Excluir</a>
+                        @if(atendimento.Status == "I")
+                        {
+                            <span>|</span>
+                            <a href="@Url.Action("Create", "Pagamento",
+                                             new { idAtendimento = atendimento.Id })"
+                               class="abrir-pagamento">
+                                Realizar pagamento
+                            </a>
+                        }
                     </td>
                 </tr>
             }
@@ -60,11 +69,14 @@
     </tbody>
 </table>
 
+<div id="pagamentoModalContainer"></div>
+
 <p>@if (!Model.Any()) { <span>Nenhum atendimento iniciado.</span> }</p>
 
 @section Scripts {
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/datatables.net/dataTables.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         $(document).ready(function () {
             $('#tabelaAtendimentos').DataTable({
@@ -76,6 +88,63 @@
                 "ordering": true,
                 "info": true
             });
+        });
+    </script>
+    <script>
+        async function buscarHtml(url, opcoes, mensagemErro) {
+            const resposta = await fetch(url, opcoes);
+            if (!resposta.ok) throw new Error(mensagemErro);
+            return resposta.text();
+        }
+
+        document.addEventListener("click", async function(event) {
+            const link = event.target.closest(".abrir-pagamento");
+            if (link) {
+                event.preventDefault();
+                try {
+                    document.getElementById("pagamentoModalContainer").innerHTML = await buscarHtml(link.href, null, "Não foi possível carregar os dados do pagamento.");
+                    bootstrap.Modal.getOrCreateInstance(document.getElementById("pagamentoModal")).show();
+                } catch (erro) {
+                    alert(erro.message);
+                }
+                return;
+            }
+
+            const botaoValor = event.target.closest("[data-payment-value]");
+
+            if (botaoValor) {
+                document.getElementById("Valor").value = botaoValor.dataset.paymentValue;
+            } else if (event.target.closest("#outroValor")) {
+                document.getElementById("Valor").focus();
+            }
+        });
+
+        document.addEventListener("submit", async function(event) {
+            const formulario = event.target;
+
+            if (formulario.id !== "formPagamento") return;
+
+            event.preventDefault();
+
+            const botao = document.querySelector('[form="formPagamento"]');
+            botao.disabled = true;
+
+            try {
+                const html = await buscarHtml(formulario.action, {
+                    method: "POST",
+                    body: new FormData(formulario)
+                }, "Não foi possível registrar o pagamento.");
+
+                const novoConteudo = new DOMParser()
+                    .parseFromString(html, "text/html")
+                    .querySelector("#pagamentoModal .modal-content");
+
+                if (!novoConteudo) throw new Error("Não foi possível atualizar o modal.");
+                document.querySelector("#pagamentoModal .modal-content").replaceWith(novoConteudo);
+            } catch (erro) {
+                alert(erro.message);
+                botao.disabled = false;
+            }
         });
     </script>
 }

@@ -1,0 +1,91 @@
+@model IEnumerable<RestauranteWeb.Models.PedidoViewModel>
+
+@{
+    ViewData["Title"] = "Pedidos";
+    var idAtendimento = ViewBag.IdAtendimento as uint?;
+}
+
+<link rel="stylesheet" href="~/lib/datatables.net/datatables.min.css" />
+
+<section>
+    <div>
+        <h1>Pedidos</h1>
+        <p>
+            @(idAtendimento is null
+                ? "Pedidos registrados nos atendimentos das mesas."
+                : $"Pedidos do atendimento #{idAtendimento}.")
+        </p>
+    </div>
+    <a asp-action="Create" asp-route-idAtendimento="@idAtendimento" class="btn btn-secondary">+ Novo pedido</a>
+</section>
+
+@if (TempData["Error"] is string error)
+{
+    <p role="alert"><strong>@error</strong></p>
+}
+
+<table class="table table-striped table-bordered display" id="tabelaPedidos">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Atendimento</th>
+            <th>Mesa</th>
+            <th>Garçom</th>
+            <th>Solicitado em</th>
+            <th>Status</th>
+            <th>Total</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+        }
+        else
+        {
+            @foreach (var pedido in Model)
+            {
+                <tr>
+                    <td>@pedido.Id</td>
+                    <td>#@pedido.IdAtendimento</td>
+                    <td>@pedido.IdentificacaoMesa</td>
+                    <td>@pedido.NomeGarcom</td>
+                    <td>@pedido.DataHoraSolicitacao.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@pedido.DescricaoStatus</td>
+                    <td>@pedido.Total.ToString("C2")</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@pedido.Id">Detalhes</a>
+                        |
+                        <a asp-action="Edit" asp-route-id="@pedido.Id">Editar</a>
+                        |
+                        <a asp-action="Delete" asp-route-id="@pedido.Id">Excluir</a>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+<p>@if (!Model.Any()) { <span>Nenhum pedido registrado.</span> }</p>
+
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/datatables.net/dataTables.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#tabelaPedidos').DataTable({
+                "language": {
+                    "url": "/lib/datatables.net/pt-BR.json"
+                },
+                "paging": true,
+                "searching": true,
+                "ordering": true,
+                "info": true,
+                "order": [[0, "desc"]]
+            });
+        });
+    </script>
+}

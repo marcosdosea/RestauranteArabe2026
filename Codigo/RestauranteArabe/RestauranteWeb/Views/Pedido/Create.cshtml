@@ -1,0 +1,50 @@
+@model RestauranteWeb.Models.PedidoViewModel
+
+@{
+    ViewData["Title"] = "Novo pedido";
+}
+
+<section>
+    <div>
+        <h1>Novo pedido</h1>
+        @if (Model.IdAtendimento != 0)
+        {
+            <p>Mesa @Model.IdentificacaoMesa · @Model.NomeRestaurante · Atendimento #@Model.IdAtendimento</p>
+        }
+    </div>
+</section>
+
+@if (Model.IdAtendimento == 0)
+{
+    <form asp-action="Create" method="get">
+        <div asp-validation-summary="ModelOnly"></div>
+        <p>
+            <label for="idAtendimento">Atendimento</label>
+            <select id="idAtendimento" name="idAtendimento" asp-items="ViewBag.Atendimentos" required>
+                <option value="">Selecione o atendimento em andamento...</option>
+            </select>
+        </p>
+        <nav>
+            <button type="submit" class="btn btn-primary">Continuar</button>
+            <a asp-action="Index" class="btn btn-outline">Voltar</a>
+        </nav>
+    </form>
+}
+else
+{
+    <form asp-action="Create" method="post">
+        <partial name="_Campos" model="Model" />
+        <nav>
+            <button type="submit" class="btn btn-primary">Salvar</button>
+            <a asp-controller="Atendimento" asp-action="Details" asp-route-id="@Model.IdAtendimento" class="btn btn-outline">Voltar</a>
+        </nav>
+    </form>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    @if (Model.IdAtendimento != 0)
+    {
+        <partial name="_ScriptsItens" />
+    }
+}
