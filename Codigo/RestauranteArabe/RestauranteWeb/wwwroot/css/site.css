@@ -391,3 +391,15 @@ main dd {
         justify-content: end;
     }
 }
+
+/* ====== Modal de pagamento ====== */
+
+.historico-pagamentos {
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.historico-pagamentos thead th {
+    position: sticky;
+    top: 0;
+}

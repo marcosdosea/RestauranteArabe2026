@@ -114,14 +114,6 @@
                 }
                 return;
             }
-
-            const botaoValor = event.target.closest("[data-payment-value]");
-
-            if (botaoValor) {
-                document.getElementById("Valor").value = botaoValor.dataset.paymentValue;
-            } else if (event.target.closest("#outroValor")) {
-                document.getElementById("Valor").focus();
-            }
         });
 
         document.addEventListener("submit", async function(event) {

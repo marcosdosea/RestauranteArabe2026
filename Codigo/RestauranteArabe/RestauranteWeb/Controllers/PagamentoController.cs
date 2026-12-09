@@ -103,9 +103,6 @@ namespace RestauranteWeb.Controllers
             viewModel.TotalAtendimento = atendimento.Total;
             viewModel.TotalPago = this.pagamentoService.GetTotalPago(atendimento.Id);
             viewModel.SaldoRestante = viewModel.TotalAtendimento - viewModel.TotalPago;
-            viewModel.TotalConta = atendimento.TotalConta;
-            viewModel.TotalServico = atendimento.TotalServico;
-            viewModel.TotalDesconto = atendimento.TotalDesconto;
             viewModel.ListaFormasPagamento = this.formaPagamentoService.GetAll()
                     .Select(forma => new SelectListItem
                     {
