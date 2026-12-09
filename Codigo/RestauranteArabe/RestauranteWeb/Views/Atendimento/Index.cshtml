@@ -50,17 +50,22 @@
                     <td>
                         <a asp-action="Details" asp-route-id="@atendimento.Id">Detalhes</a>
                         |
-                        <a asp-action="Edit" asp-route-id="@atendimento.Id">Editar</a>
-                        |
+                        @if(atendimento.Status != "F")
+                        {
+                            <a asp-action="Edit" asp-route-id="@atendimento.Id">Editar</a>
+                            <text> | </text>
+                        }
                         <a asp-action="Delete" asp-route-id="@atendimento.Id">Excluir</a>
                         @if(atendimento.Status == "I")
                         {
-                            <span>|</span>
+                            <text> | </text>
                             <a href="@Url.Action("Create", "Pagamento",
                                              new { idAtendimento = atendimento.Id })"
                                class="abrir-pagamento">
                                 Realizar pagamento
                             </a>
+                            <text> | </text>
+                            <a asp-action="Finalizar" asp-route-id="@atendimento.Id">Finalizar</a>
                         }
                     </td>
                 </tr>

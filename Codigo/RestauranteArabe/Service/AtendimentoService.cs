@@ -40,9 +40,47 @@ public class AtendimentoService : IAtendimentoService
             return;
         }
 
+        if (existente.Status == "F")
+        {
+            throw new ArgumentException("Atendimentos finalizados não podem ser alterados.");
+        }
+
         ValidarMesa(atendimento);
         existente.IdMesa = atendimento.IdMesa;
         existente.Status = atendimento.Status;
+        _context.SaveChanges();
+    }
+
+    /// <summary>
+    /// Finaliza um atendimento em andamento após o pagamento total da conta. A mesa fica disponível para novos atendimentos.
+    /// Se o atendimento não for encontrado, nenhuma ação será realizada.
+    /// </summary>
+    /// <param name="id"> O id do atendimento a ser finalizado. </param>
+    public void Finalizar(uint id)
+    {
+        var atendimento = _context.Atendimentos
+            .Include(a => a.Pagamentos)
+            .FirstOrDefault(a => a.Id == id);
+
+        if (atendimento is null)
+        {
+            return;
+        }
+
+        if (atendimento.Status != "I")
+        {
+            throw new ArgumentException("Somente atendimentos em andamento podem ser finalizados.");
+        }
+
+        var totalPago = atendimento.Pagamentos.Sum(pagamento => pagamento.Valor);
+
+        if (totalPago < atendimento.Total)
+        {
+            throw new ArgumentException("O atendimento só pode ser finalizado após o pagamento total da conta.");
+        }
+
+        atendimento.Status = "F";
+        atendimento.DataHoraFim = DateTime.Now;
         _context.SaveChanges();
     }
 

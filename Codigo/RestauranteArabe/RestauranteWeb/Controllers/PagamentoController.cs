@@ -1,25 +1,30 @@
 ﻿using Core;
 using Core.Service;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using RestauranteWeb.Helpers;
 using RestauranteWeb.Mappers;
 using RestauranteWeb.Models;
 using Service;
 
 namespace RestauranteWeb.Controllers
 {
+    [Authorize]
     public class PagamentoController : Controller
     {
         private readonly IAtendimentoService atendimentoService;
         private readonly IPagamentoService pagamentoService;
         private readonly IFormaPagamentoService formaPagamentoService;
+        private readonly UsuarioAtual usuarioAtual;
 
-        public PagamentoController(IAtendimentoService atendimentoService, IPagamentoService pagamentoService, IFormaPagamentoService formaPagamentoService)
+        public PagamentoController(IAtendimentoService atendimentoService, IPagamentoService pagamentoService, IFormaPagamentoService formaPagamentoService, UsuarioAtual usuarioAtual)
         {
             this.atendimentoService = atendimentoService;
             this.pagamentoService = pagamentoService;
             this.formaPagamentoService = formaPagamentoService;
+            this.usuarioAtual = usuarioAtual;
         }
 
         // GET: PagamentoController/Create
@@ -30,7 +35,7 @@ namespace RestauranteWeb.Controllers
 
             var atendimento = atendimentoService.Get(idAtendimento.Value);
 
-            if(atendimento is null || atendimento.Status != "I")
+            if(atendimento is null || atendimento.Status != "I" || !usuarioAtual.PodeAcessar(atendimento.IdMesaNavigation.IdRestaurante))
                 return NotFound();
 
             var viewModel = new PagamentoViewModel
@@ -51,7 +56,7 @@ namespace RestauranteWeb.Controllers
         {
             var atendimento = atendimentoService.Get(viewModel.IdAtendimento);
 
-            if(atendimento is null || atendimento.Status != "I")
+            if(atendimento is null || atendimento.Status != "I" || !usuarioAtual.PodeAcessar(atendimento.IdMesaNavigation.IdRestaurante))
                 return NotFound();
 
             CarregarDados(viewModel, atendimento);

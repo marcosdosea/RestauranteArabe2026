@@ -10,5 +10,6 @@ namespace Core.Service
         Atendimento? Get(uint id);
         IEnumerable<Atendimento> GetAll();
         IEnumerable<Mesa> GetMesasDisponiveis(uint idAtendimento = 0);
+        void Finalizar(uint id);
     }
 }

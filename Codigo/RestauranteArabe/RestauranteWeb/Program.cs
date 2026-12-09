@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using RestauranteWeb.Areas.Identity.Data;
 using RestauranteWeb.Helpers;
 using Service;
+using System.Globalization;
 
 namespace RestauranteWeb
 {
@@ -13,6 +14,9 @@ namespace RestauranteWeb
     {
         public static void Main(string[] args)
         {
+            CultureInfo.DefaultThreadCurrentCulture = new CultureInfo("pt-BR");
+            CultureInfo.DefaultThreadCurrentUICulture = new CultureInfo("pt-BR");
+
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.

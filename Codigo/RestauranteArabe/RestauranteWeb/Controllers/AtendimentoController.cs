@@ -14,12 +14,14 @@ public class AtendimentoController : Controller
 {
     private readonly IAtendimentoService _service;
     private readonly IMesaService _mesaService;
+    private readonly IPagamentoService _pagamentoService;
     private readonly UsuarioAtual _usuarioAtual;
 
-    public AtendimentoController(IAtendimentoService service, IMesaService mesaService, UsuarioAtual usuarioAtual)
+    public AtendimentoController(IAtendimentoService service, IMesaService mesaService, IPagamentoService pagamentoService, UsuarioAtual usuarioAtual)
     {
         _service = service;
         _mesaService = mesaService;
+        _pagamentoService = pagamentoService;
         _usuarioAtual = usuarioAtual;
     }
 
@@ -172,6 +174,52 @@ public class AtendimentoController : Controller
         {
             TempData["Error"] = "Este atendimento já possui pedidos ou pagamentos e não pode ser excluído.";
             return RedirectToAction(nameof(Index));
+        }
+    }
+
+    public IActionResult Finalizar(uint? id)
+    {
+        if (id is null)
+        {
+            return NotFound();
+        }
+
+        var atendimento = _service.Get(id.Value);
+        if (atendimento is null || !_usuarioAtual.PodeAcessar(atendimento.IdMesaNavigation.IdRestaurante))
+        {
+            return NotFound();
+        }
+
+        if (atendimento.Status != "I")
+        {
+            TempData["Error"] = "Somente atendimentos em andamento podem ser finalizados.";
+            return RedirectToAction(nameof(Details), new { id });
+        }
+
+        var viewModel = atendimento.ToViewModel();
+        viewModel.TotalPago = _pagamentoService.GetTotalPago(atendimento.Id);
+        return View(viewModel);
+    }
+
+    [HttpPost, ActionName("Finalizar")]
+    [ValidateAntiForgeryToken]
+    public IActionResult FinalizarConfirmed(uint id)
+    {
+        var atendimento = _service.Get(id);
+        if (atendimento is null || !_usuarioAtual.PodeAcessar(atendimento.IdMesaNavigation.IdRestaurante))
+        {
+            return NotFound();
+        }
+
+        try
+        {
+            _service.Finalizar(id);
+            return RedirectToAction(nameof(Details), new { id });
+        }
+        catch (ArgumentException ex)
+        {
+            TempData["Error"] = ex.Message;
+            return RedirectToAction(nameof(Details), new { id });
         }
     }
 

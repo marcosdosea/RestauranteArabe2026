@@ -4,9 +4,16 @@
     ViewData["Title"] = "Detalhes do atendimento";
 }
 
+<link rel="stylesheet" href="~/lib/datatables.net/datatables.min.css" />
+
 <section>
     <h1>Detalhes do atendimento</h1>
 </section>
+
+@if (TempData["Error"] is string error)
+{
+    <p role="alert"><strong>@error</strong></p>
+}
 
 <dl>
     <dt>ID</dt>
@@ -42,7 +49,7 @@
     }
 </section>
 
-<table>
+<table class="table table-striped table-bordered display" id="tabelaPedidosAtendimento">
     <thead>
         <tr>
             <th>ID</th>
@@ -56,7 +63,7 @@
         @if (!Model.Pedidos.Any())
         {
             <tr>
-                <td colspan="5">Nenhum pedido registrado.</td>
+                <td></td><td></td><td></td><td></td><td></td>
             </tr>
         }
         else
@@ -84,7 +91,34 @@
     </tbody>
 </table>
 
+<p>@if (!Model.Pedidos.Any()) { <span>Nenhum pedido registrado.</span> }</p>
+
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/datatables.net/dataTables.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#tabelaPedidosAtendimento').DataTable({
+                "language": {
+                    "url": "/lib/datatables.net/pt-BR.json"
+                },
+                "paging": true,
+                "searching": true,
+                "ordering": true,
+                "info": true
+            });
+        });
+    </script>
+}
+
 <nav>
-    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Editar</a>
+    @if (Model.Status != "F")
+    {
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Editar</a>
+    }
+    @if (Model.Status == "I")
+    {
+        <a asp-action="Finalizar" asp-route-id="@Model.Id" class="btn btn-secondary">Finalizar</a>
+    }
     <a asp-action="Index" class="btn btn-outline">Voltar</a>
 </nav>
