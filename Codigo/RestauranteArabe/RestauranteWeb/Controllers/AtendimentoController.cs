@@ -1,24 +1,35 @@
 using Core.Service;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using RestauranteWeb.Helpers;
 using RestauranteWeb.Mappers;
 using RestauranteWeb.Models;
 
 namespace RestauranteWeb.Controllers;
 
+[Authorize]
 public class AtendimentoController : Controller
 {
     private readonly IAtendimentoService _service;
+    private readonly IMesaService _mesaService;
+    private readonly IPagamentoService _pagamentoService;
+    private readonly UsuarioAtual _usuarioAtual;
 
-    public AtendimentoController(IAtendimentoService service)
+    public AtendimentoController(IAtendimentoService service, IMesaService mesaService, IPagamentoService pagamentoService, UsuarioAtual usuarioAtual)
     {
         _service = service;
+        _mesaService = mesaService;
+        _pagamentoService = pagamentoService;
+        _usuarioAtual = usuarioAtual;
     }
 
     public IActionResult Index()
     {
-        var atendimentos = _service.GetAll().Select(atendimento => atendimento.ToViewModel());
+        var atendimentos = _service.GetAll()
+            .Where(atendimento => _usuarioAtual.PodeAcessar(atendimento.IdMesaNavigation.IdRestaurante))
+            .Select(atendimento => atendimento.ToViewModel());
         return View(atendimentos);
     }
 
@@ -30,7 +41,11 @@ public class AtendimentoController : Controller
         }
 
         var atendimento = _service.Get(id.Value);
-        return atendimento is null ? NotFound() : View(atendimento.ToViewModel());
+        if (atendimento is null || !_usuarioAtual.PodeAcessar(atendimento.IdMesaNavigation.IdRestaurante))
+        {
+            return NotFound();
+        }
+        return View(atendimento.ToViewModel());
     }
 
     public IActionResult Create()
@@ -47,6 +62,12 @@ public class AtendimentoController : Controller
         {
             CarregarListas();
             return View(viewModel);
+        }
+
+        var mesa = _mesaService.Get(viewModel.IdMesa);
+        if (mesa is null || !_usuarioAtual.PodeAcessar(mesa.IdRestaurante))
+        {
+            return NotFound();
         }
 
         try
@@ -70,7 +91,7 @@ public class AtendimentoController : Controller
         }
 
         var atendimento = _service.Get(id.Value);
-        if (atendimento is null)
+        if (atendimento is null || !_usuarioAtual.PodeAcessar(atendimento.IdMesaNavigation.IdRestaurante))
         {
             return NotFound();
         }
@@ -94,7 +115,14 @@ public class AtendimentoController : Controller
             return View(viewModel);
         }
 
-        if (_service.Get(id) is null)
+        var existente = _service.Get(id);
+        if (existente is null || !_usuarioAtual.PodeAcessar(existente.IdMesaNavigation.IdRestaurante))
+        {
+            return NotFound();
+        }
+
+        var mesa = _mesaService.Get(viewModel.IdMesa);
+        if (mesa is null || !_usuarioAtual.PodeAcessar(mesa.IdRestaurante))
         {
             return NotFound();
         }
@@ -120,14 +148,19 @@ public class AtendimentoController : Controller
         }
 
         var atendimento = _service.Get(id.Value);
-        return atendimento is null ? NotFound() : View(atendimento.ToViewModel());
+        if (atendimento is null || !_usuarioAtual.PodeAcessar(atendimento.IdMesaNavigation.IdRestaurante))
+        {
+            return NotFound();
+        }
+        return View(atendimento.ToViewModel());
     }
 
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public IActionResult DeleteConfirmed(uint id)
     {
-        if (_service.Get(id) is null)
+        var atendimento = _service.Get(id);
+        if (atendimento is null || !_usuarioAtual.PodeAcessar(atendimento.IdMesaNavigation.IdRestaurante))
         {
             return NotFound();
         }
@@ -144,9 +177,56 @@ public class AtendimentoController : Controller
         }
     }
 
+    public IActionResult Finalizar(uint? id)
+    {
+        if (id is null)
+        {
+            return NotFound();
+        }
+
+        var atendimento = _service.Get(id.Value);
+        if (atendimento is null || !_usuarioAtual.PodeAcessar(atendimento.IdMesaNavigation.IdRestaurante))
+        {
+            return NotFound();
+        }
+
+        if (atendimento.Status != "I")
+        {
+            TempData["Error"] = "Somente atendimentos em andamento podem ser finalizados.";
+            return RedirectToAction(nameof(Details), new { id });
+        }
+
+        var viewModel = atendimento.ToViewModel();
+        viewModel.TotalPago = _pagamentoService.GetTotalPago(atendimento.Id);
+        return View(viewModel);
+    }
+
+    [HttpPost, ActionName("Finalizar")]
+    [ValidateAntiForgeryToken]
+    public IActionResult FinalizarConfirmed(uint id)
+    {
+        var atendimento = _service.Get(id);
+        if (atendimento is null || !_usuarioAtual.PodeAcessar(atendimento.IdMesaNavigation.IdRestaurante))
+        {
+            return NotFound();
+        }
+
+        try
+        {
+            _service.Finalizar(id);
+            return RedirectToAction(nameof(Details), new { id });
+        }
+        catch (ArgumentException ex)
+        {
+            TempData["Error"] = ex.Message;
+            return RedirectToAction(nameof(Details), new { id });
+        }
+    }
+
     private void CarregarListas(uint idAtendimento = 0)
     {
         var mesas = _service.GetMesasDisponiveis(idAtendimento)
+            .Where(mesa => _usuarioAtual.PodeAcessar(mesa.IdRestaurante))
             .Select(mesa => new
             {
                 mesa.Id,

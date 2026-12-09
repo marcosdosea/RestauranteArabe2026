@@ -1,38 +1,45 @@
 using Core;
 using Core.Service;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using RestauranteWeb.Helpers;
 using RestauranteWeb.Mappers;
 using RestauranteWeb.Models;
 
 namespace RestauranteWeb.Controllers;
 
+[Authorize]
 public class MesaController : Controller
 {
     private readonly IMesaService mesaService;
     private readonly IRestauranteService restauranteService;
+    private readonly UsuarioAtual _usuarioAtual;
 
     public MesaController(
         IMesaService mesaService,
-        IRestauranteService restauranteService)
+        IRestauranteService restauranteService,
+        UsuarioAtual usuarioAtual)
     {
         this.mesaService = mesaService;
         this.restauranteService = restauranteService;
+        this._usuarioAtual = usuarioAtual;
     }
 
     // GET: MesaController
     public ActionResult Index()
     {
-        var mesas = mesaService.GetAll();
-        var mesasViewModel = MesaMapper.ToViewModel(mesas);
-        return View(mesasViewModel);
+        var mesas = mesaService.GetAll()
+            .Where(x => _usuarioAtual.PodeAcessar(x.IdRestaurante))
+            .Select(mesa => MesaMapper.ToViewModel(mesa));
+        return View(mesas);
     }
 
     // GET: MesaController/Details/5
     public ActionResult Details(uint id)
     {
         var mesa = mesaService.Get(id);
-        if(mesa == null) 
+        if (mesa == null || !_usuarioAtual.PodeAcessar(mesa.IdRestaurante))
             return NotFound();
         var mesaViewModel = MesaMapper.ToViewModel(mesa);
         return View(mesaViewModel);
@@ -50,6 +57,11 @@ public class MesaController : Controller
     [ValidateAntiForgeryToken]
     public ActionResult Create(MesaViewModel mesaViewModel)
     {
+        if (!_usuarioAtual.PodeAcessar(mesaViewModel.IdRestaurante))
+        {
+            return NotFound();
+        }
+
         if (ModelState.IsValid)
         {
             var mesa = MesaMapper.ToEntity(mesaViewModel);
@@ -62,7 +74,7 @@ public class MesaController : Controller
     public ActionResult Edit(uint id)
     {
         var mesa = mesaService.Get(id);
-        if(mesa == null) 
+        if (mesa == null || !_usuarioAtual.PodeAcessar(mesa.IdRestaurante))
             return NotFound();
         var mesaViewModel = MesaMapper.ToViewModel(mesa);
         CarregarListas();
@@ -74,6 +86,17 @@ public class MesaController : Controller
     [ValidateAntiForgeryToken]
     public ActionResult Edit(MesaViewModel mesaViewModel)
     {
+        if (!_usuarioAtual.PodeAcessar(mesaViewModel.IdRestaurante))
+        {
+            return NotFound();
+        }
+
+        var existente = mesaService.Get(mesaViewModel.Id);
+        if (existente is null || !_usuarioAtual.PodeAcessar(existente.IdRestaurante))
+        {
+            return NotFound();
+        }
+
         if (ModelState.IsValid)
         {
             var mesa = MesaMapper.ToEntity(mesaViewModel);
@@ -86,7 +109,7 @@ public class MesaController : Controller
     public ActionResult Delete(uint id)
     {
         var mesa = mesaService.Get(id);
-        if(mesa == null) 
+        if (mesa == null || !_usuarioAtual.PodeAcessar(mesa.IdRestaurante))
             return NotFound();
         var mesaViewModel = MesaMapper.ToViewModel(mesa);
         return View(mesaViewModel);
@@ -97,12 +120,19 @@ public class MesaController : Controller
     [ValidateAntiForgeryToken]
     public ActionResult Delete(MesaViewModel mesaViewModel)
     {
+        var mesa = mesaService.Get(mesaViewModel.Id);
+        if (mesa is null || !_usuarioAtual.PodeAcessar(mesa.IdRestaurante))
+        {
+            return NotFound();
+        }
+
         mesaService.Delete(mesaViewModel.Id);
         return RedirectToAction(nameof(Index));
     }
 
     private void CarregarListas()
     {
-        ViewBag.Restaurantes = new SelectList(restauranteService.GetAll(), nameof(Restaurante.Id), nameof(Restaurante.Nome));
+        ViewBag.Restaurantes = new SelectList(restauranteService.GetAll()
+            .Where(r => _usuarioAtual.PodeAcessar(r.Id)), nameof(Restaurante.Id), nameof(Restaurante.Nome));
     }
 }

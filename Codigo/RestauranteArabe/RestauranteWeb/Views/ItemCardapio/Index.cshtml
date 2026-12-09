@@ -45,9 +45,17 @@
                     <td>@itemCardapio.NomeRestaurante</td>
                     <td>@(itemCardapio.Ativo == 1 ? "Ativo" : "Inativo")</td>
                     <td>
-                        <a asp-action="Details" asp-route-id="@itemCardapio.Id">Detalhes</a> |
-                        <a asp-action="Edit" asp-route-id="@itemCardapio.Id">Editar</a> |
-                        <a asp-action="Delete" asp-route-id="@itemCardapio.Id">Excluir</a>
+                        <div class="acoes">
+                            <a asp-action="Details" asp-route-id="@itemCardapio.Id" title="Detalhes" aria-label="Detalhes">
+                                <img src="~/img/details-icon.svg" alt="" width="20" height="20" />
+                            </a>
+                            <a asp-action="Edit" asp-route-id="@itemCardapio.Id" title="Editar" aria-label="Editar">
+                                <img src="~/img/edit-icon.svg" alt="" width="20" height="20" />
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@itemCardapio.Id" title="Excluir" aria-label="Excluir">
+                                <img src="~/img/delete-icon.svg" alt="" width="20" height="20" />
+                            </a>
+                        </div>
                     </td>
                 </tr>
             }
@@ -63,13 +71,21 @@
     <script>
         $(document).ready(function () {
             $('#tabelaItensCardapio').DataTable({
+                "autoWidth": false,
+                "layout": {
+                    "topStart": "search",
+                    "topEnd": "info",
+                    "bottomStart": "pageLength",
+                    "bottomEnd": "paging"
+                },
                 "language": {
                     "url": "/lib/datatables.net/pt-BR.json"
                 },
                 "paging": true,
                 "searching": true,
                 "ordering": true,
-                "info": true
+                "info": true,
+                "columnDefs": [{ "targets": -1, "orderable": false, "searchable": false }]
             });
         });
     </script>

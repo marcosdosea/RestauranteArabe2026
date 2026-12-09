@@ -55,7 +55,10 @@ public class MesaService : IMesaService
     /// <returns></returns>
     public Mesa? Get(uint id)
     {
-        return context.Mesas.Find(id);
+        return context.Mesas
+            .AsNoTracking()
+            .Include(m => m.IdRestauranteNavigation)
+            .FirstOrDefault(m => m.Id == id);
     }
 
     /// <summary>
@@ -64,6 +67,8 @@ public class MesaService : IMesaService
     /// <returns></returns>
     public IEnumerable<Mesa> GetAll()
     {
-        return context.Mesas.AsNoTracking();
+        return context.Mesas
+            .AsNoTracking()
+            .Include(m => m.IdRestauranteNavigation);
     }
 }

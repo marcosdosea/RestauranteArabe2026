@@ -11,7 +11,10 @@
         <h1>Restaurantes</h1>
         <p>Restaurantes que utilizam a plataforma.</p>
     </div>
+@if (User.IsInRole("admin"))
+{
     <a asp-action="Create" class="btn btn-secondary">+ Novo restaurante</a>
+}
 </section>
 
 @if (TempData["Error"] is string error)
@@ -48,11 +51,20 @@
                     <td>@restaurante.NomeTipoRestaurante</td>
                     <td>@(restaurante.Cidade ?? "—")</td>
                     <td>
-                        <a asp-action="Details" asp-route-id="@restaurante.Id">Detalhes</a>
-                        |
-                        <a asp-action="Edit" asp-route-id="@restaurante.Id">Editar</a>
-                        |
-                        <a asp-action="Delete" asp-route-id="@restaurante.Id">Excluir</a>
+                        <div class="acoes">
+                            <a asp-action="Details" asp-route-id="@restaurante.Id" title="Detalhes" aria-label="Detalhes">
+                                <img src="~/img/details-icon.svg" alt="" width="20" height="20" />
+                            </a>
+                            @if (User.IsInRole("admin"))
+                            {
+                                <a asp-action="Edit" asp-route-id="@restaurante.Id" title="Editar" aria-label="Editar">
+                                    <img src="~/img/edit-icon.svg" alt="" width="20" height="20" />
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@restaurante.Id" title="Excluir" aria-label="Excluir">
+                                    <img src="~/img/delete-icon.svg" alt="" width="20" height="20" />
+                                </a>
+                            }
+                        </div>
                     </td>
                 </tr>
             }
@@ -68,13 +80,21 @@
     <script>
         $(document).ready(function () {
             $('#tabelaRestaurantes').DataTable({
+                "autoWidth": false,
+                "layout": {
+                    "topStart": "search",
+                    "topEnd": "info",
+                    "bottomStart": "pageLength",
+                    "bottomEnd": "paging"
+                },
                 "language": {
                     "url": "/lib/datatables.net/pt-BR.json"
                 },
                 "paging": true,
                 "searching": true,
                 "ordering": true,
-                "info": true
+                "info": true,
+                "columnDefs": [{ "targets": -1, "orderable": false, "searchable": false }]
             });
         });
     </script>

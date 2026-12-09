@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - RestauranteWeb</title>
     <script type="importmap"></script>
+    <link rel="icon" href="~/favicon.svg" type="image/svg+xml" asp-append-version="true" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/RestauranteWeb.styles.css" asp-append-version="true" />
@@ -17,18 +18,22 @@
         <button id="menu-toggle" aria-label="Abrir ou fechar menu">
             <img src="~/img/menu-icon.svg" alt="" width="40" height="40"/>
         </button>
+        <partial name="_LoginPartial" />
     </header>
 
     <aside>
         <a href="/">Mesa</a>
         <nav>
             <ul>
-                <li>
-                    <a href="">
-                        <img src="~/img/dashboard-icon.svg" alt="" width="20" height="20">
-                        <span>Dashboard</span>
-                    </a>
-                </li>
+@if (User.IsInRole("admin"))
+{
+    <li>
+        <a href="@Url.Action("Index", "Usuario")">
+            <img src="~/img/dashboard-icon.svg" alt="" width="20" height="20">
+            <span>Usuários</span>
+        </a>
+    </li>
+}
                 <li>
                     <a href="@Url.Action("Index", "Restaurante")">
                         <img src="~/img/store-icon.svg" alt="" width="20" height="20">
@@ -59,18 +64,21 @@
                         <span>Atendimentos</span>
                     </a>
                 </li>
-                <li>
-                    <a href="" id="submenu-toggle" data-bs-toggle="collapse" data-bs-target="#submenu-cadastros" aria-expanded="false" aria-controls="submenu-cadastros">
-                        <img src="~/img/folder-open-icon.svg" alt="" width="20" height="20">
-                        <span>Cadastros</span>
-                    </a>
-                    <ul id="submenu-cadastros" class="collapse">
-                        <li><a href="@Url.Action("Index", "FormaPagamento")">Formas de Pagamento</a></li>
-                        <li><a href="@Url.Action("Index", "TipoRestaurante")">Tipos de Restaurante</a></li>
-                        <li><a href="@Url.Action("Index", "TipoFuncionario")">Tipos de Funcionário</a></li>
-                        <li><a href="@Url.Action("Index", "GrupoCardapio")">Grupos do Cardápio</a></li>
-                    </ul>
-                </li>
+@if (User.IsInRole("admin"))
+{
+    <li>
+        <a href="" id="submenu-toggle" data-bs-toggle="collapse" data-bs-target="#submenu-cadastros" aria-expanded="false" aria-controls="submenu-cadastros">
+            <img src="~/img/folder-open-icon.svg" alt="" width="20" height="20">
+            <span>Cadastros</span>
+        </a>
+        <ul id="submenu-cadastros" class="collapse">
+            <li><a href="@Url.Action("Index", "FormaPagamento")">Formas de Pagamento</a></li>
+            <li><a href="@Url.Action("Index", "TipoRestaurante")">Tipos de Restaurante</a></li>
+            <li><a href="@Url.Action("Index", "TipoFuncionario")">Tipos de Funcionário</a></li>
+            <li><a href="@Url.Action("Index", "GrupoCardapio")">Grupos do Cardápio</a></li>
+        </ul>
+    </li>
+}
             </ul>
         </nav>
     </aside>

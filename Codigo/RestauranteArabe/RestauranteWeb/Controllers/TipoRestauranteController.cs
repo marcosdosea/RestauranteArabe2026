@@ -1,5 +1,6 @@
 using Core;
 using Core.Service;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using RestauranteWeb.Mappers;
@@ -7,6 +8,7 @@ using RestauranteWeb.Models;
 
 namespace RestauranteWeb.Controllers;
 
+[Authorize(Roles = "admin")]
 public class TipoRestauranteController : Controller
 {
     private readonly ITipoRestauranteService _service;

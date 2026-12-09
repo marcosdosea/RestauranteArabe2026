@@ -1,30 +1,36 @@
 using System.Globalization;
 using Core.Service;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using RestauranteWeb.Helpers;
 using RestauranteWeb.Mappers;
 using RestauranteWeb.Models;
 
 namespace RestauranteWeb.Controllers;
 
+[Authorize]
 public class PedidoController : Controller
 {
     private readonly IPedidoService _service;
     private readonly IAtendimentoService _atendimentoService;
     private readonly IFuncionarioService _funcionarioService;
     private readonly IItemCardapioService _itemCardapioService;
+    private readonly UsuarioAtual _usuarioAtual;
 
     public PedidoController(
         IPedidoService service,
         IAtendimentoService atendimentoService,
         IFuncionarioService funcionarioService,
-        IItemCardapioService itemCardapioService)
+        IItemCardapioService itemCardapioService,
+        UsuarioAtual usuarioAtual)
     {
         _service = service;
         _atendimentoService = atendimentoService;
         _funcionarioService = funcionarioService;
         _itemCardapioService = itemCardapioService;
+        _usuarioAtual = usuarioAtual;
     }
 
     public IActionResult Index(uint? idAtendimento)
@@ -32,6 +38,8 @@ public class PedidoController : Controller
         var pedidos = idAtendimento is null
             ? _service.GetAll()
             : _service.GetByAtendimento(idAtendimento.Value);
+
+        pedidos = pedidos.Where(pedido => _usuarioAtual.PodeAcessar(pedido.IdAtendimentoNavigation.IdMesaNavigation.IdRestaurante));
 
         ViewBag.IdAtendimento = idAtendimento;
         return View(pedidos.Select(pedido => pedido.ToViewModel()));
@@ -45,7 +53,7 @@ public class PedidoController : Controller
         }
 
         var pedido = _service.Get(id.Value);
-        return pedido is null ? NotFound() : View(pedido.ToViewModel());
+        return pedido is null || !_usuarioAtual.PodeAcessar(pedido.IdAtendimentoNavigation.IdMesaNavigation.IdRestaurante) ? NotFound() : View(pedido.ToViewModel());
     }
 
     public IActionResult Create(uint? idAtendimento)
@@ -56,6 +64,12 @@ public class PedidoController : Controller
         {
             CarregarAtendimentos();
             return View(viewModel);
+        }
+
+        var atendimento = _atendimentoService.Get(idAtendimento.Value);
+        if (atendimento is null || !_usuarioAtual.PodeAcessar(atendimento.IdMesaNavigation.IdRestaurante))
+        {
+            return NotFound();
         }
 
         if (!_service.AtendimentoPodeReceberPedidos(idAtendimento.Value))
@@ -74,6 +88,12 @@ public class PedidoController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult Create(PedidoViewModel viewModel)
     {
+        var atendimento = _atendimentoService.Get(viewModel.IdAtendimento);
+        if (atendimento is null || !_usuarioAtual.PodeAcessar(atendimento.IdMesaNavigation.IdRestaurante))
+        {
+            return NotFound();
+        }
+
         RemoverItensVazios(viewModel);
 
         if (ModelState.IsValid)
@@ -108,7 +128,7 @@ public class PedidoController : Controller
         }
 
         var pedido = _service.Get(id.Value);
-        if (pedido is null)
+        if (pedido is null || !_usuarioAtual.PodeAcessar(pedido.IdAtendimentoNavigation.IdMesaNavigation.IdRestaurante))
         {
             return NotFound();
         }
@@ -134,7 +154,7 @@ public class PedidoController : Controller
         }
 
         var pedido = _service.Get(id);
-        if (pedido is null)
+        if (pedido is null || !_usuarioAtual.PodeAcessar(pedido.IdAtendimentoNavigation.IdMesaNavigation.IdRestaurante))
         {
             return NotFound();
         }
@@ -170,7 +190,11 @@ public class PedidoController : Controller
         }
 
         var pedido = _service.Get(id.Value);
-        return pedido is null ? NotFound() : View(pedido.ToViewModel());
+        if (pedido is null || !_usuarioAtual.PodeAcessar(pedido.IdAtendimentoNavigation.IdMesaNavigation.IdRestaurante))
+        {
+            return NotFound();
+        }
+        return View(pedido.ToViewModel());
     }
 
     [HttpPost, ActionName("Delete")]
@@ -178,7 +202,7 @@ public class PedidoController : Controller
     public IActionResult DeleteConfirmed(uint id)
     {
         var pedido = _service.Get(id);
-        if (pedido is null)
+        if (pedido is null || !_usuarioAtual.PodeAcessar(pedido.IdAtendimentoNavigation.IdMesaNavigation.IdRestaurante))
         {
             return NotFound();
         }
@@ -230,6 +254,7 @@ public class PedidoController : Controller
     {
         var atendimentos = _atendimentoService.GetAll()
             .Where(atendimento => atendimento.Status == "I")
+            .Where(atendimento => _usuarioAtual.PodeAcessar(atendimento.IdMesaNavigation.IdRestaurante))
             .Select(atendimento => new
             {
                 atendimento.Id,

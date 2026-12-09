@@ -28,6 +28,9 @@ public class AtendimentoViewModel
     [Display(Name = "Total")]
     public decimal Total { get; set; }
 
+    [Display(Name = "Total pago")]
+    public decimal TotalPago { get; set; }
+
     [Range(1, uint.MaxValue, ErrorMessage = "Selecione a mesa.")]
     [Display(Name = "Mesa")]
     public uint IdMesa { get; set; }

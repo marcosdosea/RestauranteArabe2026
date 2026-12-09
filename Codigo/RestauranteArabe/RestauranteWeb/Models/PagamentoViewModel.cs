@@ -18,15 +18,6 @@ public class PagamentoViewModel
     [Display(Name = "Total pago")]
     public decimal TotalPago { get; set; }
 
-    [Display(Name = "Total da conta")]
-    public decimal TotalConta { get; set; }
-
-    [Display(Name = "Taxa de serviço")]
-    public decimal TotalServico { get; set; }
-
-    [Display(Name = "Desconto")]
-    public decimal TotalDesconto { get; set; }
-
     [Display(Name = "Saldo restante")]
     public decimal SaldoRestante { get; set; }
 

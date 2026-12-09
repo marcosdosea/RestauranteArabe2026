@@ -1,8 +1,56 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Início";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<section>
+    <h1>Painel</h1>
+    <p>Resumo rápido do sistema.</p>
+</section>
+
+<div class="row row-cols-1 row-cols-md-3 row-cols-lg-5 g-4">
+    <div class="col">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <h5 class="card-title">Restaurantes</h5>
+                <p class="card-text display-4 fw-bold">@ViewData["Restaurantes"]</p>
+                <a asp-action="Index" asp-controller="Restaurante" class="btn btn-sm btn-outline-secondary">Ver todos</a>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <h5 class="card-title">Funcionários</h5>
+                <p class="card-text display-4 fw-bold">@ViewData["Funcionarios"]</p>
+                <a asp-action="Index" asp-controller="Funcionario" class="btn btn-sm btn-outline-secondary">Ver todos</a>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <h5 class="card-title">Mesas</h5>
+                <p class="card-text display-4 fw-bold">@ViewData["Mesas"]</p>
+                <a asp-action="Index" asp-controller="Mesa" class="btn btn-sm btn-outline-secondary">Ver todas</a>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <h5 class="card-title">Itens do Cardápio</h5>
+                <p class="card-text display-4 fw-bold">@ViewData["ItensCardapio"]</p>
+                <a asp-action="Index" asp-controller="ItemCardapio" class="btn btn-sm btn-outline-secondary">Ver todos</a>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <h5 class="card-title">Atendimentos</h5>
+                <p class="card-text display-4 fw-bold">@ViewData["Atendimentos"]</p>
+                <a asp-action="Index" asp-controller="Atendimento" class="btn btn-sm btn-outline-secondary">Ver todos</a>
+            </div>
+        </div>
+    </div>
 </div>

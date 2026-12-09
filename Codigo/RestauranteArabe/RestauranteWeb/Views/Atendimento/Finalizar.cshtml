@@ -1,0 +1,38 @@
+@model RestauranteWeb.Models.AtendimentoViewModel
+
+@{
+    ViewData["Title"] = "Finalizar atendimento";
+}
+
+<section>
+    <h1>Finalizar atendimento</h1>
+</section>
+
+<p>Deseja finalizar o atendimento <strong>#@Model.Id</strong> da mesa <strong>@Model.IdentificacaoMesa</strong>?</p>
+
+<dl>
+    <dt>@Html.DisplayNameFor(model => model.Total)</dt>
+    <dd>@Model.Total.ToString("C2")</dd>
+    <dt>@Html.DisplayNameFor(model => model.TotalPago)</dt>
+    <dd>@Model.TotalPago.ToString("C2")</dd>
+    <dt>Saldo restante</dt>
+    <dd>@((Model.Total - Model.TotalPago).ToString("C2"))</dd>
+</dl>
+
+@if (Model.TotalPago >= Model.Total)
+{
+    <form asp-action="Finalizar" method="post">
+        <input type="hidden" asp-for="Id" />
+        <nav>
+            <button type="submit" class="btn btn-primary">Finalizar</button>
+            <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline">Cancelar</a>
+        </nav>
+    </form>
+}
+else
+{
+    <p role="alert"><strong>O atendimento só pode ser finalizado após o pagamento total da conta.</strong></p>
+    <nav>
+        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline">Cancelar</a>
+    </nav>
+}
