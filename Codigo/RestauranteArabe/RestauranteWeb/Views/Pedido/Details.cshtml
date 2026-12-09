@@ -82,6 +82,13 @@
     <script>
         $(document).ready(function () {
             $('#tabelaItensPedido').DataTable({
+                "autoWidth": false,
+                "layout": {
+                    "topStart": "search",
+                    "topEnd": "info",
+                    "bottomStart": "pageLength",
+                    "bottomEnd": "paging"
+                },
                 "language": {
                     "url": "/lib/datatables.net/pt-BR.json"
                 },

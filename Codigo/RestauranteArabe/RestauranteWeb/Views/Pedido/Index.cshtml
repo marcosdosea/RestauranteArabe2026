@@ -57,11 +57,17 @@
                     <td>@pedido.DescricaoStatus</td>
                     <td>@pedido.Total.ToString("C2")</td>
                     <td>
-                        <a asp-action="Details" asp-route-id="@pedido.Id">Detalhes</a>
-                        |
-                        <a asp-action="Edit" asp-route-id="@pedido.Id">Editar</a>
-                        |
-                        <a asp-action="Delete" asp-route-id="@pedido.Id">Excluir</a>
+                        <div class="acoes">
+                            <a asp-action="Details" asp-route-id="@pedido.Id" title="Detalhes" aria-label="Detalhes">
+                                <img src="~/img/details-icon.svg" alt="" width="20" height="20" />
+                            </a>
+                            <a asp-action="Edit" asp-route-id="@pedido.Id" title="Editar" aria-label="Editar">
+                                <img src="~/img/edit-icon.svg" alt="" width="20" height="20" />
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@pedido.Id" title="Excluir" aria-label="Excluir">
+                                <img src="~/img/delete-icon.svg" alt="" width="20" height="20" />
+                            </a>
+                        </div>
                     </td>
                 </tr>
             }
@@ -77,6 +83,13 @@
     <script>
         $(document).ready(function () {
             $('#tabelaPedidos').DataTable({
+                "autoWidth": false,
+                "layout": {
+                    "topStart": "search",
+                    "topEnd": "info",
+                    "bottomStart": "pageLength",
+                    "bottomEnd": "paging"
+                },
                 "language": {
                     "url": "/lib/datatables.net/pt-BR.json"
                 },
@@ -84,7 +97,8 @@
                 "searching": true,
                 "ordering": true,
                 "info": true,
-                "order": [[0, "desc"]]
+                "order": [[0, "desc"]],
+                "columnDefs": [{ "targets": -1, "orderable": false, "searchable": false }]
             });
         });
     </script>

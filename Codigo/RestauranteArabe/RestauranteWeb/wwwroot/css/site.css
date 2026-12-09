@@ -160,6 +160,11 @@ header {
     color: var(--color-neutral-coffee-400);
 }
 
+.navbar-nav li p {
+    color: var(--color-neutral-sand-100);
+    margin: 0;
+}
+
     /* ============ Páginas de Cadastro (CRUD) ============ */
 
 main {
@@ -179,7 +184,7 @@ main > section {
     align-items: flex-end;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: var(--space-16);
+    gap: var(--space-48);
     margin-bottom: var(--space-32);
 }
 
@@ -234,13 +239,22 @@ main > dl + section {
     background-color: var(--color-brand-emerald-light);
 }
 
-.btn-danger {
+.btn-alert {
     background-color: var(--color-brand-terracotta);
     color: var(--color-neutral-sand-50);
 }
 
-.btn-danger:hover {
+.btn-alert:hover {
     background-color: var(--color-brand-terracotta-light);
+}
+
+.btn-danger {
+    background-color: var(--color-brand-wine);
+    color: var(--color-neutral-sand-50);
+}
+
+.btn-danger:hover {
+    background-color: var(--color-brand-wine-light);
 }
 
 .btn-outline {
@@ -257,8 +271,9 @@ main > dl + section {
 
 main nav {
     display: flex;
-    gap: var(--space-12);
-    margin-top: var(--space-24);
+    flex-direction: column;
+    gap: var(--space-24);
+    margin-top: var(--space-32);
 }
 
 /* ====== Tabela ====== */
@@ -267,7 +282,6 @@ main table {
     width: 100%;
     border-collapse: separate;
     border-spacing: 0;
-    overflow: hidden;
     border: 1px solid var(--color-neutral-sand-300);
     border-radius: 6px;
     background-color: var(--color-neutral-white);
@@ -276,7 +290,7 @@ main table {
 
 main table th,
 main table td {
-    padding: var(--space-12) var(--space-16);
+    padding: var(--space-24);
     text-align: left;
     vertical-align: middle;
 }
@@ -365,10 +379,10 @@ main form .validation-summary-errors {
 
 main dl {
     display: grid;
-    grid-template-columns: 10rem 1fr;
-    gap: var(--space-8) var(--space-24);
+    grid-template-columns: 1fr;
+    gap: var(--space-16);
     max-width: 560px;
-    padding: var(--space-24);
+    padding: var(--space-32);
     background-color: var(--color-neutral-white);
     border: 1px solid var(--color-neutral-sand-300);
     border-radius: 6px;
@@ -381,15 +395,8 @@ main dt {
 }
 
 main dd {
-    margin: 0;
+    margin: 0 0 var(--space-16);
     color: var(--color-neutral-charcoal-700);
-}
-
-@media (min-width: 768px) {
-    header {
-        margin: 0 var(--space-16);
-        justify-content: end;
-    }
 }
 
 /* ====== Modal de pagamento ====== */
@@ -402,4 +409,161 @@ main dd {
 .historico-pagamentos thead th {
     position: sticky;
     top: 0;
+}
+
+/* ============ Responsividade (mobile-first) ============ */
+
+main {
+    min-width: 0;
+}
+
+div.dt-container div.dt-layout-table > div {
+    overflow-x: auto;
+}
+
+/* Colunas ocupam a largura do conteúdo (sem quebra de linha nas células) */
+main table th,
+main table td {
+    white-space: nowrap;
+}
+
+main > section .btn {
+    width: 100%;
+}
+
+main form p {
+    margin-bottom: var(--space-48);
+}
+
+/* Controles do DataTables empilhados e centralizados no mobile */
+main div.dt-container div.dt-layout-row {
+    margin: var(--space-32) 0;
+}
+
+main div.dt-container div.dt-layout-row:not(.dt-layout-table) {
+    display: block;
+}
+
+main div.dt-container div.dt-layout-row:not(.dt-layout-table) div.dt-layout-cell {
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+main div.dt-container div.dt-layout-row:not(.dt-layout-table) div.dt-layout-cell > * {
+    margin: var(--space-24) 0;
+}
+
+main div.dt-container .dt-paging,
+main div.dt-container .dt-paging nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--space-4);
+}
+
+/* Ações das tabelas (ícones) */
+.acoes {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--space-16);
+}
+
+.acoes a {
+    display: inline-flex;
+    flex-shrink: 0;
+    padding: var(--space-16);
+}
+
+.acoes img {
+    width: 20px;
+    height: 20px;
+    max-width: none;
+    flex-shrink: 0;
+}
+
+/* ====== Tablet e desktop ====== */
+@media (min-width: 768px) {
+    header {
+        margin: 0 var(--space-16);
+        justify-content: end;
+    }
+
+    .navbar-nav li p {
+        color: var(--color-neutral-coffee-600);
+        margin: 0;
+    }
+    
+    main {
+        padding: var(--space-32);
+    }
+
+    main table th,
+    main table td {
+        padding: var(--space-12) var(--space-16);
+    }
+
+    main > section {
+        gap: var(--space-16);
+        margin-bottom: var(--space-32);
+    }
+
+    main > nav,
+    main form > nav {
+        flex-direction: row;
+        gap: var(--space-12);
+        margin-top: var(--space-24);
+    }
+
+    main > section .btn {
+        width: auto;
+    }
+
+    main form p {
+        margin-bottom: var(--space-16);
+    }
+
+    main dl {
+        grid-template-columns: 10rem 1fr;
+        gap: var(--space-8) var(--space-24);
+        padding: var(--space-24);
+    }
+
+    main dd {
+        margin-bottom: 0;
+    }
+
+    .acoes {
+        gap: var(--space-8) var(--space-12);
+    }
+
+    .acoes a {
+        padding: var(--space-4);
+    }
+
+    main div.dt-container div.dt-layout-row {
+        margin: var(--space-12) 0;
+    }
+
+    main div.dt-container div.dt-layout-row:not(.dt-layout-table) {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    main div.dt-container div.dt-layout-row:not(.dt-layout-table) div.dt-layout-cell {
+        display: flex;
+        width: auto;
+        text-align: left;
+    }
+
+    main div.dt-container div.dt-layout-row:not(.dt-layout-table) div.dt-layout-cell > * {
+        margin: 0;
+    }
+
+    main div.dt-container .dt-paging,
+    main div.dt-container .dt-paging nav {
+        display: block;
+    }
 }
