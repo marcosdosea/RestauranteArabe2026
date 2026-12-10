@@ -9,6 +9,7 @@
 </section>
 
 <form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
     <div class="form-floating mb-3">
         <input asp-for="Nome" class="form-control" autocomplete="name" aria-required="true" placeholder="Nome completo" />
         <label asp-for="Nome" class="form-label">Nome</label>
@@ -23,6 +24,7 @@
         <input asp-for="Senha" class="form-control" autocomplete="new-password" aria-required="true" placeholder="sua senha"/>
         <label asp-for="Senha" class="form-label">Senha</label>
         <span asp-validation-for="Senha" class="text-danger"></span>
+        <small class="form-text text-muted">Mínimo de 8 caracteres, contendo letras, números e símbolos especiais.</small>
     </div>
     <div class="form-floating mb-3">
         <select asp-for="Perfil" class="form-control" asp-items="ViewBag.Perfis"></select>

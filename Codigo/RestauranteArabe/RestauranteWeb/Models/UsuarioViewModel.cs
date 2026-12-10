@@ -16,6 +16,8 @@ public class UsuarioViewModel
     [Display(Name = "E-mail")]
     public string Email { get; set; } = string.Empty;
 
+    [StringLength(100, ErrorMessage = "A senha deve ter no mínimo {2} e no máximo {1} caracteres.", MinimumLength = 8)]
+    [RegularExpression(@"^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$", ErrorMessage = "A senha deve ter no mínimo 8 caracteres e conter letras, números e símbolos especiais.")]
     [DataType(DataType.Password)]
     [Display(Name = "Senha")]
     public string? Senha { get; set; }

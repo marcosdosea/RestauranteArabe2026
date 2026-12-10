@@ -25,6 +25,7 @@
                 <input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" placeholder="sua senha" />
                 <label asp-for="Input.Password">Senha</label>
                 <span asp-validation-for="Input.Password" class="text-danger"></span>
+                <small class="form-text text-muted">Mínimo de 8 caracteres, contendo letras, números e símbolos especiais.</small>
             </div>
             <div class="form-floating mb-3">
                 <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />

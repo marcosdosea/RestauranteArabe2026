@@ -52,16 +52,18 @@ builder.Services.AddDbContext<IdentityContext>(options =>
 
                     options.Password.RequireDigit = true;
                     options.Password.RequireLowercase = false;
-                    options.Password.RequireNonAlphanumeric = false;
+                    options.Password.RequireNonAlphanumeric = true;
                     options.Password.RequireUppercase = false;
-                    options.Password.RequiredLength = 6;
+                    options.Password.RequiredLength = 8;
 
                     options.User.AllowedUserNameCharacters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._@+";
 
                     options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
                     options.Lockout.MaxFailedAccessAttempts = 5;
                     options.Lockout.AllowedForNewUsers = true;
-                }).AddRoles<IdentityRole>()
+                }).AddErrorDescriber<IdentityErrorDescriberPtBr>()
+                .AddPasswordValidator<RequireLetterPasswordValidator>()
+                .AddRoles<IdentityRole>()
                 .AddEntityFrameworkStores<IdentityContext>();
 
             builder.Services.Configure<DataProtectionTokenProviderOptions>(options =>
